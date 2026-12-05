@@ -77,3 +77,130 @@ def compute_log_gradient(img_bgr: np.ndarray, sigma: float = 1.5) -> np.ndarray:
     return np.log1p(cv2.magnitude(gx, gy))
 
 
+def align_cad_to_real(
+    cad_path: str,
+    real_path: str,
+    scale_candidates: Tuple[float, ...] = (0.90, 0.95, 1.0, 1.05, 1.10),
+) -> Tuple[np.ndarray, np.ndarray, Dict[str, Any]]:
+    """
+    Aligns a CAD render to a Real photograph using:
+    1. Coarse scale-aware masked Normalized Cross-Correlation on log-gradient
+       magnitude (1/8 resolution) to isolate the assembly from background clutter.
+    2. Two-stage multi-scale ECC Homography refinement (0.25x full assembly ->
+       0.50x front-plate focused mask) to lock sub-pixel perspective alignment.
+    """
+    cad_img = cv2.imread(cad_path)
+    real_img = cv2.imread(real_path)
+
+    if cad_img is None or real_img is None:
+        raise FileNotFoundError(
+            f"Could not load CAD ({cad_path}) or Real ({real_path}) image."
+        )
+
+    cad_fg = create_cad_binary_mask(cad_img, threshold=5)
+    cad_mask = cv2.dilate(cad_fg, np.ones((9, 9), dtype=np.uint8))
+
+    ys, xs = np.where(cad_fg > 0)
+    cx1, cy1, cx2, cy2 = int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())
+
+    # Focus fine ECC refinement on the lower/front face of the CAD bounding box
+    # so deep rear-wall slots do not pull the 2D Homography off the bolt plane.
+    front_mask = np.zeros_like(cad_fg)
+    split_y = cy1 + int(0.32 * (cy2 - cy1))
+    front_mask[split_y : cy2 + 1, cx1 : cx2 + 1] = cad_fg[split_y : cy2 + 1, cx1 : cx2 + 1]
+    front_mask = cv2.dilate(front_mask, np.ones((9, 9), dtype=np.uint8))
+
+    # Stage 1: Coarse masked template match on 1/8 scale log-gradient magnitude
+    s0 = 0.125
+    cad_sm = cv2.resize(cad_img, (0, 0), fx=s0, fy=s0)
+    real_sm = cv2.resize(real_img, (0, 0), fx=s0, fy=s0)
+    mask_sm = cv2.resize(cad_fg, (0, 0), fx=s0, fy=s0, interpolation=cv2.INTER_NEAREST)
+
+    cg_sm = compute_log_gradient(cad_sm, sigma=1.2)
+    rg_sm = compute_log_gradient(real_sm, sigma=1.2)
+
+    tx1, ty1 = int(cx1 * s0), int(cy1 * s0)
+    tx2, ty2 = int(cx2 * s0), int(cy2 * s0)
+    tmpl = cg_sm[ty1:ty2, tx1:tx2]
+    tmask = mask_sm[ty1:ty2, tx1:tx2]
+
+    best_ncc = -1.0
+    best_scale = 1.0
+    best_loc = (0, 0)
+    for sc in scale_candidates:
+        tw = max(10, int(tmpl.shape[1] * sc))
+        th = max(10, int(tmpl.shape[0] * sc))
+        if th >= rg_sm.shape[0] or tw >= rg_sm.shape[1]:
+            continue
+        t_rs = cv2.resize(tmpl, (tw, th))
+        m_rs = cv2.resize(tmask, (tw, th), interpolation=cv2.INTER_NEAREST)
+        res = cv2.matchTemplate(rg_sm, t_rs, cv2.TM_CCOEFF_NORMED, mask=m_rs)
+        _, max_val, _, max_loc = cv2.minMaxLoc(res)
+        if max_val > best_ncc:
+            best_ncc = float(max_val)
+            best_scale = sc
+            best_loc = max_loc
+
+    mx, my = best_loc
+    dx0 = mx / s0 - cx1 * best_scale
+    dy0 = my / s0 - cy1 * best_scale
+    H = np.array(
+        [
+            [best_scale, 0.0, dx0],
+            [0.0, best_scale, dy0],
+            [0.0, 0.0, 1.0],
+        ],
+        dtype=np.float32,
+    )
+
+    print(
+        f"[INFO] Coarse Gradient NCC: {best_ncc:.3f} "
+        f"(scale={best_scale:.2f}, shift=({dx0:.1f}, {dy0:.1f}))"
+    )
+
+    # Stage 2: Multi-scale ECC Homography refinement
+    ecc_stages = [
+        (0.25, 1.5, 100, cad_mask),
+        (0.50, 1.5, 80, front_mask),
+    ]
+    ecc_scores: List[float] = []
+    for s, sig, iters, stage_mask in ecc_stages:
+        c_rs = cv2.resize(cad_img, (0, 0), fx=s, fy=s)
+        r_rs = cv2.resize(real_img, (0, 0), fx=s, fy=s)
+        m_rs = cv2.resize(stage_mask, (0, 0), fx=s, fy=s, interpolation=cv2.INTER_NEAREST)
+
+        cg = compute_log_gradient(c_rs, sigma=sig)
+        rg = compute_log_gradient(r_rs, sigma=sig)
+
+        S = np.diag([s, s, 1.0]).astype(np.float32)
+        S_inv = np.diag([1.0 / s, 1.0 / s, 1.0]).astype(np.float32)
+        H_s = (S @ H @ S_inv).astype(np.float32)
+
+        criteria = (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, iters, 1e-5)
+        cc, H_s = cv2.findTransformECC(
+            cg, rg, H_s, cv2.MOTION_HOMOGRAPHY, criteria, m_rs
+        )
+        H = S_inv @ H_s @ S
+        ecc_scores.append(float(cc))
+
+    print(
+        f"[INFO] ECC Homography refinement -> 0.25x={ecc_scores[0]:.4f}, "
+        f"0.50x={ecc_scores[1]:.4f}"
+    )
+
+    real_h, real_w = real_img.shape[:2]
+    warped_cad = cv2.warpPerspective(cad_img, H, (real_w, real_h))
+    blended_overlay = cv2.addWeighted(real_img, 0.55, warped_cad, 0.45, 0)
+
+    debug_outputs = {
+        "cad_mask": cad_fg,
+        "front_mask": front_mask,
+        "blended_overlay": blended_overlay,
+        "coarse_ncc": round(best_ncc, 4),
+        "ecc_scores": [round(s, 4) for s in ecc_scores],
+        "homography": H.tolist(),
+    }
+
+    return H, warped_cad, debug_outputs
+
+
