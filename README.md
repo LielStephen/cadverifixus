@@ -29,19 +29,19 @@ Inspecting painted matte-grey metal assemblies against synthetic CAD renders int
 
 ```mermaid
 flowchart LR
-    A["CAD Render (FG_00.png)"] --> B["Binary Foreground Mask & Log-Gradient"]
-    C["Real Photo (BG_00*.png)"] --> D["Log-Gradient Magnitude"]
-    B --> E["Stage 1 Coarse Masked NCC (1/8 Scale)"]
+    A["CAD Render FG-00"] --> B["CAD Foreground Mask and Log Gradient"]
+    C["Real Photo BG-00"] --> D["Real Log Gradient Magnitude"]
+    B --> E["Stage 1 Coarse Masked NCC 1-8 Scale"]
     D --> E
-    E --> F["Stage 2 Multi-Scale ECC Homography (0.25x Full -> 0.50x Front Plate)"]
-    G["Stencil Mask (Mask_00_00.bmp, Red Ch)"] --> H["Nearest-Neighbor Warp (INTER_NEAREST)"]
+    E --> F["Stage 2 Multi-Scale ECC Homography"]
+    G["Stencil Mask Red Channel"] --> H["Nearest-Neighbor Mask Warp"]
     F --> H
     F --> I["Warped CAD Image"]
-    H --> J["Connected-Component Denoising (>= 500 px)"]
-    J --> K["Floor-Capped Gradient SSIM (+-12 px Tolerance) & Masked Energy Ratio"]
+    H --> J["Connected-Component Denoising min 500 px"]
+    J --> K["Floor-Capped Gradient SSIM and Energy Ratio"]
     I --> K
-    D -.-> K
-    K --> L["Annotated Overlays & JSON Reports (outputs/)"]
+    D --> K
+    K --> L["Annotated Overlays and JSON Reports"]
 ```
 
 #### Step 1 — Robust Cross-Domain Alignment (`align_cad_to_real`)
@@ -51,9 +51,7 @@ flowchart LR
 #### Step 2 — Stencil Warping & Structural Verification (`compute_part_structural_metrics`)
 - **Exact Label Preservation:** Warps the Red-channel mask with `cv2.INTER_NEAREST` so integer `StencilValue` IDs are never blended.
 - **Anti-Aliasing Suppression (`extract_part_bbox`):** Connected-component filtering (`min_pixels=500`) eliminates stray 1-pixel border artifacts, isolating the **14** genuinely visible CAD parts.
-- **Floor-Capped Gradient SSIM & Energy Ratio:** Replaces raw `NORM_MINMAX` (which stretches flat sensor noise to `255`) with percentile floor normalization (`max(p99.5, 25.0)`), adds `±12 px` local search tolerance for fasteners to handle 3D parallax, and scores each part via:
-  $$\text{Structural\_Score} = \max(0, \text{Gradient\_SSIM}) \times \min(\text{Gradient\_Energy\_Ratio}, 1.0)$$
-  evaluated against `score_threshold = 0.030`.
+- **Floor-Capped Gradient SSIM & Energy Ratio:** Replaces raw `NORM_MINMAX` (which stretches flat sensor noise to `255`) with percentile floor normalization (`max(p99.5, 25.0)`), adds `±12 px` local search tolerance for fasteners to handle 3D parallax, and scores each part via `Structural_Score = max(0, Gradient_SSIM) * min(Gradient_Energy_Ratio, 1.0)` evaluated against `score_threshold = 0.030`.
 
 #### Step 3 — Visual Diagnostics & Structured Telemetry (`verify_parts_and_visualize`)
 - Draws Green (`Present`) and Red (`Absent`) part contours with per-part scores directly onto the real photograph and exports per-image (`outputs/*_step3_report.json`) and combined (`outputs/summary_report.json`) JSON reports.
@@ -66,14 +64,14 @@ Upgrading from 2D presence/absence inspection to millimeter-accurate location (`
 
 ```mermaid
 flowchart TD
-    R["Real Inspection Photo"] --> U["Undistort via Camera Calibration (K, D)"]
-    U --> S["SAM / SAM 2 Foreground & Part Mask Segmentation"]
-    CAD["CAD Render + 3D Mesh + Z-Buffer"] --> L["LoFTR / EfficientLoFTR Dense Cross-Domain Matching"]
+    R["Real Inspection Photo"] --> U["Undistort via Camera Calibration K and D"]
+    U --> S["SAM 2 Foreground and Part Mask Segmentation"]
+    CAD["CAD Render, 3D Mesh, and Depth Buffer"] --> L["LoFTR Dense Cross-Domain Matching"]
     S --> L
-    L --> P["6-DoF Pose Estimation (EPnP + RANSAC + LM Refinement)"]
-    P --> V1["Anomaly & Defect Check (PatchCore Memory Bank)"]
-    P --> V2["3D Metric Metrology (Ray-Cast Contours onto CAD Surface Planes)"]
-    V1 --> J["Tolerance Decision Engine & Structured JSON Report"]
+    L --> P["6-DoF Pose Estimation via EPnP, RANSAC, and LM"]
+    P --> V1["Anomaly and Defect Check via PatchCore"]
+    P --> V2["3D Metric Metrology on CAD Surface Planes"]
+    V1 --> J["Tolerance Decision Engine and JSON Report"]
     V2 --> J
 ```
 
