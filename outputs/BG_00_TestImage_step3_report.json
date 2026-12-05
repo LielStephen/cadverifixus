@@ -1,0 +1,268 @@
+{
+    "box": {
+        "StencilValue": 2,
+        "Status": "Present",
+        "Structural_Score": 0.1826,
+        "SSIM_Score": 0.2086,
+        "Gradient_Energy_Ratio": 0.876,
+        "Gradient_Density": 0.134,
+        "Local_Shift_px": [
+            0,
+            0
+        ],
+        "BBox": [
+            1224,
+            130,
+            3126,
+            2130
+        ],
+        "VisiblePixels": 2843762
+    },
+    "large_washer_5": {
+        "StencilValue": 6,
+        "Status": "Present",
+        "Structural_Score": 0.0956,
+        "SSIM_Score": 0.1174,
+        "Gradient_Energy_Ratio": 0.815,
+        "Gradient_Density": 0.336,
+        "Local_Shift_px": [
+            4,
+            12
+        ],
+        "BBox": [
+            1502,
+            1897,
+            1748,
+            2073
+        ],
+        "VisiblePixels": 13686
+    },
+    "large_washer_4": {
+        "StencilValue": 7,
+        "Status": "Present",
+        "Structural_Score": 0.0792,
+        "SSIM_Score": 0.0975,
+        "Gradient_Energy_Ratio": 0.813,
+        "Gradient_Density": 0.278,
+        "Local_Shift_px": [
+            3,
+            7
+        ],
+        "BBox": [
+            1376,
+            911,
+            1672,
+            1186
+        ],
+        "VisiblePixels": 25389
+    },
+    "large_washer_3": {
+        "StencilValue": 8,
+        "Status": "Present",
+        "Structural_Score": 0.0642,
+        "SSIM_Score": 0.0999,
+        "Gradient_Energy_Ratio": 0.643,
+        "Gradient_Density": 0.327,
+        "Local_Shift_px": [
+            8,
+            -12
+        ],
+        "BBox": [
+            2552,
+            1874,
+            2810,
+            2068
+        ],
+        "VisiblePixels": 13745
+    },
+    "large_washer_2": {
+        "StencilValue": 9,
+        "Status": "Present",
+        "Structural_Score": 0.0766,
+        "SSIM_Score": 0.0844,
+        "Gradient_Energy_Ratio": 0.907,
+        "Gradient_Density": 0.369,
+        "Local_Shift_px": [
+            12,
+            8
+        ],
+        "BBox": [
+            2018,
+            1435,
+            2291,
+            1664
+        ],
+        "VisiblePixels": 18015
+    },
+    "large_washer_1": {
+        "StencilValue": 10,
+        "Status": "Absent",
+        "Structural_Score": 0.0006,
+        "SSIM_Score": 0.0225,
+        "Gradient_Energy_Ratio": 0.027,
+        "Gradient_Density": 0.014,
+        "Local_Shift_px": [
+            9,
+            -7
+        ],
+        "BBox": [
+            2659,
+            855,
+            2973,
+            1141
+        ],
+        "VisiblePixels": 26784
+    },
+    "M8_nuts_3": {
+        "StencilValue": 16,
+        "Status": "Present",
+        "Structural_Score": 0.059,
+        "SSIM_Score": 0.059,
+        "Gradient_Energy_Ratio": 1.356,
+        "Gradient_Density": 0.319,
+        "Local_Shift_px": [
+            -12,
+            12
+        ],
+        "BBox": [
+            2569,
+            598,
+            2661,
+            732
+        ],
+        "VisiblePixels": 7357
+    },
+    "hex nut style 1 gradeab_iso-7_BRep_1.019": {
+        "StencilValue": 22,
+        "Status": "Present",
+        "Structural_Score": 0.0635,
+        "SSIM_Score": 0.0635,
+        "Gradient_Energy_Ratio": 1.639,
+        "Gradient_Density": 0.471,
+        "Local_Shift_px": [
+            12,
+            9
+        ],
+        "BBox": [
+            2591,
+            1908,
+            2789,
+            2086
+        ],
+        "VisiblePixels": 22129
+    },
+    "hex nut style 1 gradeab_iso-7_BRep_1.020": {
+        "StencilValue": 23,
+        "Status": "Present",
+        "Structural_Score": 0.0397,
+        "SSIM_Score": 0.0397,
+        "Gradient_Energy_Ratio": 1.493,
+        "Gradient_Density": 0.499,
+        "Local_Shift_px": [
+            11,
+            10
+        ],
+        "BBox": [
+            2059,
+            1475,
+            2259,
+            1676
+        ],
+        "VisiblePixels": 26068
+    },
+    "hex nut style 1 gradeab_iso-7_BRep_1.021": {
+        "StencilValue": 24,
+        "Status": "Absent",
+        "Structural_Score": 0.0001,
+        "SSIM_Score": 0.0075,
+        "Gradient_Energy_Ratio": 0.007,
+        "Gradient_Density": 0.003,
+        "Local_Shift_px": [
+            12,
+            12
+        ],
+        "BBox": [
+            2701,
+            910,
+            2952,
+            1130
+        ],
+        "VisiblePixels": 35074
+    },
+    "hex nut style 1 gradeab_iso-7_BRep_1.017": {
+        "StencilValue": 25,
+        "Status": "Present",
+        "Structural_Score": 0.0554,
+        "SSIM_Score": 0.0554,
+        "Gradient_Energy_Ratio": 1.298,
+        "Gradient_Density": 0.431,
+        "Local_Shift_px": [
+            -5,
+            2
+        ],
+        "BBox": [
+            1421,
+            955,
+            1624,
+            1185
+        ],
+        "VisiblePixels": 31544
+    },
+    "hex nut style 1 gradeab_iso-7_BRep_1.018": {
+        "StencilValue": 26,
+        "Status": "Present",
+        "Structural_Score": 0.0801,
+        "SSIM_Score": 0.0801,
+        "Gradient_Energy_Ratio": 1.511,
+        "Gradient_Density": 0.456,
+        "Local_Shift_px": [
+            0,
+            9
+        ],
+        "BBox": [
+            1541,
+            1931,
+            1710,
+            2105
+        ],
+        "VisiblePixels": 19740
+    },
+    "hex nut style 1 gradeab_iso-7_BRep_1.003": {
+        "StencilValue": 27,
+        "Status": "Present",
+        "Structural_Score": 0.128,
+        "SSIM_Score": 0.128,
+        "Gradient_Energy_Ratio": 1.203,
+        "Gradient_Density": 0.673,
+        "Local_Shift_px": [
+            -9,
+            11
+        ],
+        "BBox": [
+            1216,
+            883,
+            1268,
+            1030
+        ],
+        "VisiblePixels": 3023
+    },
+    "hex nut style 1 gradeab_iso-7_BRep_1.028": {
+        "StencilValue": 32,
+        "Status": "Present",
+        "Structural_Score": 0.0595,
+        "SSIM_Score": 0.0595,
+        "Gradient_Energy_Ratio": 1.498,
+        "Gradient_Density": 0.641,
+        "Local_Shift_px": [
+            5,
+            12
+        ],
+        "BBox": [
+            2482,
+            627,
+            2600,
+            711
+        ],
+        "VisiblePixels": 6260
+    }
+}
