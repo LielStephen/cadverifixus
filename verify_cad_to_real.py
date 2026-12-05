@@ -204,3 +204,69 @@ def align_cad_to_real(
     return H, warped_cad, debug_outputs
 
 
+# ==============================================================================
+# STEP 2: Structural Verification (Floor-Capped Gradient SSIM + Energy Ratio)
+# ==============================================================================
+
+def load_stencil_mask(mask_path: str) -> np.ndarray:
+    """
+    Loads the segmentation stencil mask and returns a single-channel uint8
+    array containing exact StencilValue IDs.
+    """
+    raw = cv2.imread(mask_path, cv2.IMREAD_UNCHANGED)
+    if raw is None:
+        raise FileNotFoundError(f"Could not load mask image at: {mask_path}")
+
+    if raw.ndim == 2:
+        return raw
+
+    b, g, r = cv2.split(raw[:, :, :3])
+    if np.any(r > 0):
+        return r
+    if np.any(g > 0):
+        return g
+    return b
+
+
+def warp_mask_to_real(
+    stencil_mask: np.ndarray,
+    H: np.ndarray,
+    real_shape: Tuple[int, int],
+) -> np.ndarray:
+    """
+    Warps the CAD Stencil Mask onto the Real image frame using nearest-neighbor
+    interpolation so integer StencilValue IDs are preserved exactly.
+    """
+    real_h, real_w = real_shape[:2]
+    return cv2.warpPerspective(
+        stencil_mask,
+        H,
+        (real_w, real_h),
+        flags=cv2.INTER_NEAREST,
+        borderMode=cv2.BORDER_CONSTANT,
+        borderValue=0,
+    )
+
+
+def compute_gradient_magnitude(
+    roi_bgr: np.ndarray,
+    norm_floor: float = 25.0,
+) -> Tuple[np.ndarray, np.ndarray]:
+    """
+    Computes Sobel gradient magnitude for a BGR ROI and returns:
+      - floor-capped uint8 map [0, 255] normalized by max(p99.5, norm_floor)
+        so uniform flat grey metal stays near zero instead of amplifying noise
+      - raw float32 Sobel gradient magnitude for masked energy comparisons
+    """
+    gray = cv2.cvtColor(roi_bgr, cv2.COLOR_BGR2GRAY)
+    blurred = cv2.GaussianBlur(gray, (3, 3), 0)
+
+    sobel_x = cv2.Sobel(blurred, cv2.CV_32F, 1, 0, ksize=3)
+    sobel_y = cv2.Sobel(blurred, cv2.CV_32F, 0, 1, ksize=3)
+
+    grad_mag = cv2.magnitude(sobel_x, sobel_y)
+    denom = max(float(np.percentile(grad_mag, 99.5)), norm_floor)
+    grad_u8 = np.clip(grad_mag / denom * 255.0, 0, 255).astype(np.uint8)
+    return grad_u8, grad_mag
+
+
