@@ -1,0 +1,1074 @@
+{
+    "BG_00.png": {
+        "box": {
+            "StencilValue": 2,
+            "Status": "Present",
+            "Structural_Score": 0.1771,
+            "SSIM_Score": 0.2173,
+            "Gradient_Energy_Ratio": 0.815,
+            "Gradient_Density": 0.125,
+            "Local_Shift_px": [
+                0,
+                0
+            ],
+            "BBox": [
+                1223,
+                148,
+                3096,
+                2134
+            ],
+            "VisiblePixels": 2779794
+        },
+        "large_washer_5": {
+            "StencilValue": 6,
+            "Status": "Present",
+            "Structural_Score": 0.0966,
+            "SSIM_Score": 0.1189,
+            "Gradient_Energy_Ratio": 0.812,
+            "Gradient_Density": 0.339,
+            "Local_Shift_px": [
+                0,
+                12
+            ],
+            "BBox": [
+                1504,
+                1897,
+                1752,
+                2072
+            ],
+            "VisiblePixels": 13842
+        },
+        "large_washer_4": {
+            "StencilValue": 7,
+            "Status": "Present",
+            "Structural_Score": 0.0896,
+            "SSIM_Score": 0.1003,
+            "Gradient_Energy_Ratio": 0.893,
+            "Gradient_Density": 0.288,
+            "Local_Shift_px": [
+                1,
+                8
+            ],
+            "BBox": [
+                1376,
+                910,
+                1675,
+                1185
+            ],
+            "VisiblePixels": 25528
+        },
+        "large_washer_3": {
+            "StencilValue": 8,
+            "Status": "Present",
+            "Structural_Score": 0.0818,
+            "SSIM_Score": 0.1142,
+            "Gradient_Energy_Ratio": 0.716,
+            "Gradient_Density": 0.348,
+            "Local_Shift_px": [
+                12,
+                0
+            ],
+            "BBox": [
+                2547,
+                1861,
+                2798,
+                2053
+            ],
+            "VisiblePixels": 13179
+        },
+        "large_washer_2": {
+            "StencilValue": 9,
+            "Status": "Present",
+            "Structural_Score": 0.0801,
+            "SSIM_Score": 0.0801,
+            "Gradient_Energy_Ratio": 1.042,
+            "Gradient_Density": 0.385,
+            "Local_Shift_px": [
+                12,
+                12
+            ],
+            "BBox": [
+                2020,
+                1431,
+                2290,
+                1659
+            ],
+            "VisiblePixels": 17601
+        },
+        "large_washer_1": {
+            "StencilValue": 10,
+            "Status": "Present",
+            "Structural_Score": 0.1258,
+            "SSIM_Score": 0.1258,
+            "Gradient_Energy_Ratio": 1.13,
+            "Gradient_Density": 0.407,
+            "Local_Shift_px": [
+                7,
+                10
+            ],
+            "BBox": [
+                2647,
+                860,
+                2950,
+                1139
+            ],
+            "VisiblePixels": 25276
+        },
+        "M8_nuts_3": {
+            "StencilValue": 16,
+            "Status": "Present",
+            "Structural_Score": 0.0961,
+            "SSIM_Score": 0.0961,
+            "Gradient_Energy_Ratio": 1.313,
+            "Gradient_Density": 0.347,
+            "Local_Shift_px": [
+                -12,
+                12
+            ],
+            "BBox": [
+                2559,
+                607,
+                2648,
+                738
+            ],
+            "VisiblePixels": 6960
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.019": {
+            "StencilValue": 22,
+            "Status": "Present",
+            "Structural_Score": 0.0905,
+            "SSIM_Score": 0.0905,
+            "Gradient_Energy_Ratio": 1.646,
+            "Gradient_Density": 0.497,
+            "Local_Shift_px": [
+                5,
+                -11
+            ],
+            "BBox": [
+                2584,
+                1894,
+                2778,
+                2071
+            ],
+            "VisiblePixels": 21344
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.020": {
+            "StencilValue": 23,
+            "Status": "Present",
+            "Structural_Score": 0.0412,
+            "SSIM_Score": 0.0412,
+            "Gradient_Energy_Ratio": 1.485,
+            "Gradient_Density": 0.497,
+            "Local_Shift_px": [
+                12,
+                12
+            ],
+            "BBox": [
+                2061,
+                1470,
+                2258,
+                1670
+            ],
+            "VisiblePixels": 25627
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.021": {
+            "StencilValue": 24,
+            "Status": "Present",
+            "Structural_Score": 0.0843,
+            "SSIM_Score": 0.0843,
+            "Gradient_Energy_Ratio": 1.301,
+            "Gradient_Density": 0.469,
+            "Local_Shift_px": [
+                -6,
+                12
+            ],
+            "BBox": [
+                2688,
+                913,
+                2930,
+                1129
+            ],
+            "VisiblePixels": 33165
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.017": {
+            "StencilValue": 25,
+            "Status": "Present",
+            "Structural_Score": 0.054,
+            "SSIM_Score": 0.054,
+            "Gradient_Energy_Ratio": 1.293,
+            "Gradient_Density": 0.429,
+            "Local_Shift_px": [
+                -7,
+                3
+            ],
+            "BBox": [
+                1422,
+                953,
+                1626,
+                1184
+            ],
+            "VisiblePixels": 31752
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.018": {
+            "StencilValue": 26,
+            "Status": "Present",
+            "Structural_Score": 0.0705,
+            "SSIM_Score": 0.0705,
+            "Gradient_Energy_Ratio": 1.505,
+            "Gradient_Density": 0.454,
+            "Local_Shift_px": [
+                -3,
+                9
+            ],
+            "BBox": [
+                1543,
+                1931,
+                1713,
+                2106
+            ],
+            "VisiblePixels": 19964
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.003": {
+            "StencilValue": 27,
+            "Status": "Present",
+            "Structural_Score": 0.1302,
+            "SSIM_Score": 0.1302,
+            "Gradient_Energy_Ratio": 1.196,
+            "Gradient_Density": 0.663,
+            "Local_Shift_px": [
+                -8,
+                12
+            ],
+            "BBox": [
+                1215,
+                881,
+                1267,
+                1029
+            ],
+            "VisiblePixels": 3101
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.028": {
+            "StencilValue": 32,
+            "Status": "Present",
+            "Structural_Score": 0.0793,
+            "SSIM_Score": 0.0793,
+            "Gradient_Energy_Ratio": 1.493,
+            "Gradient_Density": 0.629,
+            "Local_Shift_px": [
+                -4,
+                12
+            ],
+            "BBox": [
+                2473,
+                634,
+                2589,
+                717
+            ],
+            "VisiblePixels": 5993
+        }
+    },
+    "BG_00_TestImage.png": {
+        "box": {
+            "StencilValue": 2,
+            "Status": "Present",
+            "Structural_Score": 0.1826,
+            "SSIM_Score": 0.2086,
+            "Gradient_Energy_Ratio": 0.876,
+            "Gradient_Density": 0.134,
+            "Local_Shift_px": [
+                0,
+                0
+            ],
+            "BBox": [
+                1224,
+                130,
+                3126,
+                2130
+            ],
+            "VisiblePixels": 2843762
+        },
+        "large_washer_5": {
+            "StencilValue": 6,
+            "Status": "Present",
+            "Structural_Score": 0.0956,
+            "SSIM_Score": 0.1174,
+            "Gradient_Energy_Ratio": 0.815,
+            "Gradient_Density": 0.336,
+            "Local_Shift_px": [
+                4,
+                12
+            ],
+            "BBox": [
+                1502,
+                1897,
+                1748,
+                2073
+            ],
+            "VisiblePixels": 13686
+        },
+        "large_washer_4": {
+            "StencilValue": 7,
+            "Status": "Present",
+            "Structural_Score": 0.0792,
+            "SSIM_Score": 0.0975,
+            "Gradient_Energy_Ratio": 0.813,
+            "Gradient_Density": 0.278,
+            "Local_Shift_px": [
+                3,
+                7
+            ],
+            "BBox": [
+                1376,
+                911,
+                1672,
+                1186
+            ],
+            "VisiblePixels": 25389
+        },
+        "large_washer_3": {
+            "StencilValue": 8,
+            "Status": "Present",
+            "Structural_Score": 0.0642,
+            "SSIM_Score": 0.0999,
+            "Gradient_Energy_Ratio": 0.643,
+            "Gradient_Density": 0.327,
+            "Local_Shift_px": [
+                8,
+                -12
+            ],
+            "BBox": [
+                2552,
+                1874,
+                2810,
+                2068
+            ],
+            "VisiblePixels": 13745
+        },
+        "large_washer_2": {
+            "StencilValue": 9,
+            "Status": "Present",
+            "Structural_Score": 0.0766,
+            "SSIM_Score": 0.0844,
+            "Gradient_Energy_Ratio": 0.907,
+            "Gradient_Density": 0.369,
+            "Local_Shift_px": [
+                12,
+                8
+            ],
+            "BBox": [
+                2018,
+                1435,
+                2291,
+                1664
+            ],
+            "VisiblePixels": 18015
+        },
+        "large_washer_1": {
+            "StencilValue": 10,
+            "Status": "Absent",
+            "Structural_Score": 0.0006,
+            "SSIM_Score": 0.0225,
+            "Gradient_Energy_Ratio": 0.027,
+            "Gradient_Density": 0.014,
+            "Local_Shift_px": [
+                9,
+                -7
+            ],
+            "BBox": [
+                2659,
+                855,
+                2973,
+                1141
+            ],
+            "VisiblePixels": 26784
+        },
+        "M8_nuts_3": {
+            "StencilValue": 16,
+            "Status": "Present",
+            "Structural_Score": 0.059,
+            "SSIM_Score": 0.059,
+            "Gradient_Energy_Ratio": 1.356,
+            "Gradient_Density": 0.319,
+            "Local_Shift_px": [
+                -12,
+                12
+            ],
+            "BBox": [
+                2569,
+                598,
+                2661,
+                732
+            ],
+            "VisiblePixels": 7357
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.019": {
+            "StencilValue": 22,
+            "Status": "Present",
+            "Structural_Score": 0.0635,
+            "SSIM_Score": 0.0635,
+            "Gradient_Energy_Ratio": 1.639,
+            "Gradient_Density": 0.471,
+            "Local_Shift_px": [
+                12,
+                9
+            ],
+            "BBox": [
+                2591,
+                1908,
+                2789,
+                2086
+            ],
+            "VisiblePixels": 22129
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.020": {
+            "StencilValue": 23,
+            "Status": "Present",
+            "Structural_Score": 0.0397,
+            "SSIM_Score": 0.0397,
+            "Gradient_Energy_Ratio": 1.493,
+            "Gradient_Density": 0.499,
+            "Local_Shift_px": [
+                11,
+                10
+            ],
+            "BBox": [
+                2059,
+                1475,
+                2259,
+                1676
+            ],
+            "VisiblePixels": 26068
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.021": {
+            "StencilValue": 24,
+            "Status": "Absent",
+            "Structural_Score": 0.0001,
+            "SSIM_Score": 0.0075,
+            "Gradient_Energy_Ratio": 0.007,
+            "Gradient_Density": 0.003,
+            "Local_Shift_px": [
+                12,
+                12
+            ],
+            "BBox": [
+                2701,
+                910,
+                2952,
+                1130
+            ],
+            "VisiblePixels": 35074
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.017": {
+            "StencilValue": 25,
+            "Status": "Present",
+            "Structural_Score": 0.0554,
+            "SSIM_Score": 0.0554,
+            "Gradient_Energy_Ratio": 1.298,
+            "Gradient_Density": 0.431,
+            "Local_Shift_px": [
+                -5,
+                2
+            ],
+            "BBox": [
+                1421,
+                955,
+                1624,
+                1185
+            ],
+            "VisiblePixels": 31544
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.018": {
+            "StencilValue": 26,
+            "Status": "Present",
+            "Structural_Score": 0.0801,
+            "SSIM_Score": 0.0801,
+            "Gradient_Energy_Ratio": 1.511,
+            "Gradient_Density": 0.456,
+            "Local_Shift_px": [
+                0,
+                9
+            ],
+            "BBox": [
+                1541,
+                1931,
+                1710,
+                2105
+            ],
+            "VisiblePixels": 19740
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.003": {
+            "StencilValue": 27,
+            "Status": "Present",
+            "Structural_Score": 0.128,
+            "SSIM_Score": 0.128,
+            "Gradient_Energy_Ratio": 1.203,
+            "Gradient_Density": 0.673,
+            "Local_Shift_px": [
+                -9,
+                11
+            ],
+            "BBox": [
+                1216,
+                883,
+                1268,
+                1030
+            ],
+            "VisiblePixels": 3023
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.028": {
+            "StencilValue": 32,
+            "Status": "Present",
+            "Structural_Score": 0.0595,
+            "SSIM_Score": 0.0595,
+            "Gradient_Energy_Ratio": 1.498,
+            "Gradient_Density": 0.641,
+            "Local_Shift_px": [
+                5,
+                12
+            ],
+            "BBox": [
+                2482,
+                627,
+                2600,
+                711
+            ],
+            "VisiblePixels": 6260
+        }
+    },
+    "BG_00_TestImage2.png": {
+        "box": {
+            "StencilValue": 2,
+            "Status": "Present",
+            "Structural_Score": 0.1863,
+            "SSIM_Score": 0.2124,
+            "Gradient_Energy_Ratio": 0.877,
+            "Gradient_Density": 0.134,
+            "Local_Shift_px": [
+                0,
+                0
+            ],
+            "BBox": [
+                1224,
+                136,
+                3123,
+                2130
+            ],
+            "VisiblePixels": 2832568
+        },
+        "large_washer_5": {
+            "StencilValue": 6,
+            "Status": "Present",
+            "Structural_Score": 0.0946,
+            "SSIM_Score": 0.1163,
+            "Gradient_Energy_Ratio": 0.813,
+            "Gradient_Density": 0.336,
+            "Local_Shift_px": [
+                2,
+                12
+            ],
+            "BBox": [
+                1503,
+                1896,
+                1750,
+                2072
+            ],
+            "VisiblePixels": 13770
+        },
+        "large_washer_4": {
+            "StencilValue": 7,
+            "Status": "Present",
+            "Structural_Score": 0.0863,
+            "SSIM_Score": 0.1008,
+            "Gradient_Energy_Ratio": 0.856,
+            "Gradient_Density": 0.284,
+            "Local_Shift_px": [
+                2,
+                8
+            ],
+            "BBox": [
+                1376,
+                910,
+                1674,
+                1186
+            ],
+            "VisiblePixels": 25534
+        },
+        "large_washer_3": {
+            "StencilValue": 8,
+            "Status": "Present",
+            "Structural_Score": 0.062,
+            "SSIM_Score": 0.0958,
+            "Gradient_Energy_Ratio": 0.647,
+            "Gradient_Density": 0.329,
+            "Local_Shift_px": [
+                7,
+                -12
+            ],
+            "BBox": [
+                2554,
+                1872,
+                2811,
+                2065
+            ],
+            "VisiblePixels": 13659
+        },
+        "large_washer_2": {
+            "StencilValue": 9,
+            "Status": "Present",
+            "Structural_Score": 0.0827,
+            "SSIM_Score": 0.0841,
+            "Gradient_Energy_Ratio": 0.983,
+            "Gradient_Density": 0.382,
+            "Local_Shift_px": [
+                10,
+                9
+            ],
+            "BBox": [
+                2020,
+                1435,
+                2293,
+                1663
+            ],
+            "VisiblePixels": 17926
+        },
+        "large_washer_1": {
+            "StencilValue": 10,
+            "Status": "Present",
+            "Structural_Score": 0.0956,
+            "SSIM_Score": 0.1004,
+            "Gradient_Energy_Ratio": 0.953,
+            "Gradient_Density": 0.355,
+            "Local_Shift_px": [
+                10,
+                0
+            ],
+            "BBox": [
+                2659,
+                858,
+                2971,
+                1141
+            ],
+            "VisiblePixels": 26398
+        },
+        "M8_nuts_3": {
+            "StencilValue": 16,
+            "Status": "Present",
+            "Structural_Score": 0.0478,
+            "SSIM_Score": 0.0478,
+            "Gradient_Energy_Ratio": 1.369,
+            "Gradient_Density": 0.318,
+            "Local_Shift_px": [
+                -12,
+                12
+            ],
+            "BBox": [
+                2569,
+                601,
+                2661,
+                734
+            ],
+            "VisiblePixels": 7295
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.019": {
+            "StencilValue": 22,
+            "Status": "Present",
+            "Structural_Score": 0.0641,
+            "SSIM_Score": 0.0641,
+            "Gradient_Energy_Ratio": 1.618,
+            "Gradient_Density": 0.471,
+            "Local_Shift_px": [
+                12,
+                12
+            ],
+            "BBox": [
+                2592,
+                1905,
+                2790,
+                2084
+            ],
+            "VisiblePixels": 22038
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.020": {
+            "StencilValue": 23,
+            "Status": "Present",
+            "Structural_Score": 0.0421,
+            "SSIM_Score": 0.0421,
+            "Gradient_Energy_Ratio": 1.486,
+            "Gradient_Density": 0.498,
+            "Local_Shift_px": [
+                12,
+                12
+            ],
+            "BBox": [
+                2061,
+                1474,
+                2261,
+                1674
+            ],
+            "VisiblePixels": 26072
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.021": {
+            "StencilValue": 24,
+            "Status": "Present",
+            "Structural_Score": 0.1034,
+            "SSIM_Score": 0.1034,
+            "Gradient_Energy_Ratio": 1.247,
+            "Gradient_Density": 0.439,
+            "Local_Shift_px": [
+                10,
+                1
+            ],
+            "BBox": [
+                2701,
+                912,
+                2950,
+                1131
+            ],
+            "VisiblePixels": 34729
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.017": {
+            "StencilValue": 25,
+            "Status": "Present",
+            "Structural_Score": 0.0571,
+            "SSIM_Score": 0.0571,
+            "Gradient_Energy_Ratio": 1.292,
+            "Gradient_Density": 0.431,
+            "Local_Shift_px": [
+                -6,
+                3
+            ],
+            "BBox": [
+                1422,
+                954,
+                1625,
+                1185
+            ],
+            "VisiblePixels": 31619
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.018": {
+            "StencilValue": 26,
+            "Status": "Present",
+            "Structural_Score": 0.0845,
+            "SSIM_Score": 0.0845,
+            "Gradient_Energy_Ratio": 1.505,
+            "Gradient_Density": 0.453,
+            "Local_Shift_px": [
+                -1,
+                9
+            ],
+            "BBox": [
+                1541,
+                1930,
+                1711,
+                2105
+            ],
+            "VisiblePixels": 19855
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.003": {
+            "StencilValue": 27,
+            "Status": "Present",
+            "Structural_Score": 0.1376,
+            "SSIM_Score": 0.1376,
+            "Gradient_Energy_Ratio": 1.195,
+            "Gradient_Density": 0.673,
+            "Local_Shift_px": [
+                -9,
+                10
+            ],
+            "BBox": [
+                1216,
+                882,
+                1268,
+                1029
+            ],
+            "VisiblePixels": 3052
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.028": {
+            "StencilValue": 32,
+            "Status": "Present",
+            "Structural_Score": 0.0589,
+            "SSIM_Score": 0.0589,
+            "Gradient_Energy_Ratio": 1.505,
+            "Gradient_Density": 0.649,
+            "Local_Shift_px": [
+                5,
+                12
+            ],
+            "BBox": [
+                2482,
+                630,
+                2600,
+                713
+            ],
+            "VisiblePixels": 6209
+        }
+    },
+    "BG_00_TestImage3.png": {
+        "box": {
+            "StencilValue": 2,
+            "Status": "Present",
+            "Structural_Score": 0.1843,
+            "SSIM_Score": 0.2139,
+            "Gradient_Energy_Ratio": 0.862,
+            "Gradient_Density": 0.132,
+            "Local_Shift_px": [
+                0,
+                0
+            ],
+            "BBox": [
+                1224,
+                140,
+                3120,
+                2131
+            ],
+            "VisiblePixels": 2826306
+        },
+        "large_washer_5": {
+            "StencilValue": 6,
+            "Status": "Present",
+            "Structural_Score": 0.0945,
+            "SSIM_Score": 0.1162,
+            "Gradient_Energy_Ratio": 0.813,
+            "Gradient_Density": 0.339,
+            "Local_Shift_px": [
+                1,
+                12
+            ],
+            "BBox": [
+                1503,
+                1896,
+                1751,
+                2072
+            ],
+            "VisiblePixels": 13822
+        },
+        "large_washer_4": {
+            "StencilValue": 7,
+            "Status": "Present",
+            "Structural_Score": 0.0798,
+            "SSIM_Score": 0.0798,
+            "Gradient_Energy_Ratio": 1.031,
+            "Gradient_Density": 0.313,
+            "Local_Shift_px": [
+                8,
+                12
+            ],
+            "BBox": [
+                1376,
+                910,
+                1674,
+                1185
+            ],
+            "VisiblePixels": 25472
+        },
+        "large_washer_3": {
+            "StencilValue": 8,
+            "Status": "Present",
+            "Structural_Score": 0.0628,
+            "SSIM_Score": 0.0966,
+            "Gradient_Energy_Ratio": 0.65,
+            "Gradient_Density": 0.332,
+            "Local_Shift_px": [
+                6,
+                -11
+            ],
+            "BBox": [
+                2555,
+                1871,
+                2812,
+                2064
+            ],
+            "VisiblePixels": 13622
+        },
+        "large_washer_2": {
+            "StencilValue": 9,
+            "Status": "Present",
+            "Structural_Score": 0.083,
+            "SSIM_Score": 0.083,
+            "Gradient_Energy_Ratio": 1.007,
+            "Gradient_Density": 0.387,
+            "Local_Shift_px": [
+                10,
+                10
+            ],
+            "BBox": [
+                2021,
+                1434,
+                2294,
+                1662
+            ],
+            "VisiblePixels": 17950
+        },
+        "large_washer_1": {
+            "StencilValue": 10,
+            "Status": "Present",
+            "Structural_Score": 0.1181,
+            "SSIM_Score": 0.1181,
+            "Gradient_Energy_Ratio": 1.175,
+            "Gradient_Density": 0.409,
+            "Local_Shift_px": [
+                -8,
+                11
+            ],
+            "BBox": [
+                2659,
+                859,
+                2970,
+                1142
+            ],
+            "VisiblePixels": 26255
+        },
+        "M8_nuts_3": {
+            "StencilValue": 16,
+            "Status": "Present",
+            "Structural_Score": 0.0738,
+            "SSIM_Score": 0.0738,
+            "Gradient_Energy_Ratio": 1.336,
+            "Gradient_Density": 0.315,
+            "Local_Shift_px": [
+                -12,
+                12
+            ],
+            "BBox": [
+                2569,
+                604,
+                2660,
+                736
+            ],
+            "VisiblePixels": 7179
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.019": {
+            "StencilValue": 22,
+            "Status": "Present",
+            "Structural_Score": 0.0646,
+            "SSIM_Score": 0.0646,
+            "Gradient_Energy_Ratio": 1.62,
+            "Gradient_Density": 0.471,
+            "Local_Shift_px": [
+                10,
+                12
+            ],
+            "BBox": [
+                2593,
+                1904,
+                2791,
+                2082
+            ],
+            "VisiblePixels": 21925
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.020": {
+            "StencilValue": 23,
+            "Status": "Present",
+            "Structural_Score": 0.0427,
+            "SSIM_Score": 0.0427,
+            "Gradient_Energy_Ratio": 1.492,
+            "Gradient_Density": 0.497,
+            "Local_Shift_px": [
+                12,
+                12
+            ],
+            "BBox": [
+                2063,
+                1473,
+                2262,
+                1674
+            ],
+            "VisiblePixels": 26002
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.021": {
+            "StencilValue": 24,
+            "Status": "Present",
+            "Structural_Score": 0.0902,
+            "SSIM_Score": 0.0902,
+            "Gradient_Energy_Ratio": 1.31,
+            "Gradient_Density": 0.469,
+            "Local_Shift_px": [
+                -11,
+                12
+            ],
+            "BBox": [
+                2701,
+                914,
+                2949,
+                1132
+            ],
+            "VisiblePixels": 34457
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.017": {
+            "StencilValue": 25,
+            "Status": "Absent",
+            "Structural_Score": 0.0249,
+            "SSIM_Score": 0.0388,
+            "Gradient_Energy_Ratio": 0.641,
+            "Gradient_Density": 0.238,
+            "Local_Shift_px": [
+                8,
+                12
+            ],
+            "BBox": [
+                1422,
+                953,
+                1626,
+                1184
+            ],
+            "VisiblePixels": 31750
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.018": {
+            "StencilValue": 26,
+            "Status": "Present",
+            "Structural_Score": 0.0756,
+            "SSIM_Score": 0.0756,
+            "Gradient_Energy_Ratio": 1.507,
+            "Gradient_Density": 0.452,
+            "Local_Shift_px": [
+                -1,
+                9
+            ],
+            "BBox": [
+                1542,
+                1930,
+                1712,
+                2105
+            ],
+            "VisiblePixels": 19928
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.003": {
+            "StencilValue": 27,
+            "Status": "Present",
+            "Structural_Score": 0.14,
+            "SSIM_Score": 0.14,
+            "Gradient_Energy_Ratio": 1.195,
+            "Gradient_Density": 0.672,
+            "Local_Shift_px": [
+                -9,
+                11
+            ],
+            "BBox": [
+                1216,
+                882,
+                1268,
+                1028
+            ],
+            "VisiblePixels": 3053
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.028": {
+            "StencilValue": 32,
+            "Status": "Present",
+            "Structural_Score": 0.0781,
+            "SSIM_Score": 0.0781,
+            "Gradient_Energy_Ratio": 1.519,
+            "Gradient_Density": 0.658,
+            "Local_Shift_px": [
+                -9,
+                12
+            ],
+            "BBox": [
+                2482,
+                632,
+                2600,
+                715
+            ],
+            "VisiblePixels": 6174
+        }
+    }
+}
