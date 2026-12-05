@@ -270,3 +270,120 @@ def compute_gradient_magnitude(
     return grad_u8, grad_mag
 
 
+def extract_part_bbox(
+    warped_mask: np.ndarray,
+    stencil_value: int,
+    pad: int = 8,
+    min_pixels: int = 500,
+) -> Tuple[Optional[Tuple[int, int, int, int]], np.ndarray]:
+    """
+    Extracts the denoised binary part mask and padded bounding box (x1, y1, x2, y2)
+    for a given StencilValue.
+
+    Connected-component filtering removes 1-pixel anti-aliasing boundary artifacts
+    created during mask rendering so stray boundary pixels neither create phantom
+    parts nor inflate valid part bounding boxes.
+    """
+    raw_mask = (warped_mask == stencil_value).astype(np.uint8)
+    n_labels, labels, stats, _ = cv2.connectedComponentsWithStats(raw_mask)
+
+    clean_mask = np.zeros_like(raw_mask, dtype=np.uint8)
+    valid_pixels = 0
+    for label_idx in range(1, n_labels):
+        area = int(stats[label_idx, cv2.CC_STAT_AREA])
+        if area >= min_pixels:
+            clean_mask[labels == label_idx] = 255
+            valid_pixels += area
+
+    if valid_pixels < min_pixels:
+        return None, clean_mask
+
+    ys, xs = np.where(clean_mask > 0)
+    h, w = warped_mask.shape[:2]
+
+    x1 = max(0, int(xs.min()) - pad)
+    y1 = max(0, int(ys.min()) - pad)
+    x2 = min(w, int(xs.max()) + pad)
+    y2 = min(h, int(ys.max()) + pad)
+
+    return (x1, y1, x2, y2), clean_mask
+
+
+def compute_part_structural_metrics(
+    warped_cad: np.ndarray,
+    real_img: np.ndarray,
+    part_mask: np.ndarray,
+    bbox: Tuple[int, int, int, int],
+    local_search_px: int = 12,
+) -> Dict[str, Any]:
+    """
+    Computes structural verification metrics between the aligned CAD ROI and
+    Real ROI:
+      - Gradient_SSIM: SSIM on floor-capped Sobel magnitude maps with optional
+        small local shift tolerance (±local_search_px) to accommodate 3D parallax
+        on protruding bolts and side/interior fasteners.
+      - Gradient_Energy_Ratio: ratio of mean real gradient magnitude to mean CAD
+        gradient magnitude inside the exact part mask.
+      - Gradient_Density: fraction of part-mask pixels with gradient > 15.0.
+      - Structural_Score: Gradient_SSIM * min(Gradient_Energy_Ratio, 1.0), which
+        jointly penalizes missing flat regions and wiped/corrupted fastener heads.
+    """
+    x1, y1, x2, y2 = bbox
+    cad_roi = warped_cad[y1:y2, x1:x2]
+    real_roi = real_img[y1:y2, x1:x2]
+
+    cad_grad_u8, cad_grad_raw = compute_gradient_magnitude(cad_roi)
+    _, real_grad_raw = compute_gradient_magnitude(real_roi)
+
+    h, w = real_img.shape[:2]
+    dx, dy = 0, 0
+    if local_search_px > 0:
+        sx1 = max(0, x1 - local_search_px)
+        sy1 = max(0, y1 - local_search_px)
+        sx2 = min(w, x2 + local_search_px)
+        sy2 = min(h, y2 + local_search_px)
+        real_search_u8, _ = compute_gradient_magnitude(real_img[sy1:sy2, sx1:sx2])
+        if (
+            real_search_u8.shape[0] > cad_grad_u8.shape[0]
+            and real_search_u8.shape[1] > cad_grad_u8.shape[1]
+        ):
+            res = cv2.matchTemplate(real_search_u8, cad_grad_u8, cv2.TM_CCOEFF_NORMED)
+            _, _, _, (lx, ly) = cv2.minMaxLoc(res)
+            real_grad_u8 = real_search_u8[
+                ly : ly + cad_grad_u8.shape[0], lx : lx + cad_grad_u8.shape[1]
+            ]
+            dx = (sx1 + lx) - x1
+            dy = (sy1 + ly) - y1
+        else:
+            real_grad_u8, _ = compute_gradient_magnitude(real_roi)
+    else:
+        real_grad_u8, _ = compute_gradient_magnitude(real_roi)
+
+    min_dim = min(cad_grad_u8.shape[0], cad_grad_u8.shape[1])
+    if min_dim < 3:
+        grad_ssim = 0.0
+    else:
+        win_size = min(7, min_dim)
+        if win_size % 2 == 0:
+            win_size -= 1
+        grad_ssim = float(
+            ssim(cad_grad_u8, real_grad_u8, win_size=win_size, data_range=255)
+        )
+
+    mask_roi = part_mask[y1:y2, x1:x2] > 0
+    cad_mean = float(cad_grad_raw[mask_roi].mean()) if np.any(mask_roi) else 0.0
+    real_mean = float(real_grad_raw[mask_roi].mean()) if np.any(mask_roi) else 0.0
+    energy_ratio = real_mean / (cad_mean + 1e-6)
+    grad_density = float(np.mean(real_grad_raw[mask_roi] > 15.0)) if np.any(mask_roi) else 0.0
+
+    structural_score = max(0.0, grad_ssim) * min(energy_ratio, 1.0)
+
+    return {
+        "grad_ssim": grad_ssim,
+        "energy_ratio": energy_ratio,
+        "grad_density": grad_density,
+        "structural_score": structural_score,
+        "local_shift": [int(dx), int(dy)],
+    }
+
+
