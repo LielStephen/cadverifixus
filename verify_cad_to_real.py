@@ -387,3 +387,226 @@ def compute_part_structural_metrics(
     }
 
 
+# ==============================================================================
+# STEP 3: Visualization and JSON Output
+# ==============================================================================
+
+def load_parts_from_json(json_path: str) -> List[Dict[str, Any]]:
+    """
+    Loads the part list from 0000.json.
+    """
+    with open(json_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    first_key = next(iter(data))
+    return data[first_key]
+
+
+def verify_parts_and_visualize(
+    real_img: np.ndarray,
+    warped_cad: np.ndarray,
+    warped_mask: np.ndarray,
+    json_path: str,
+    score_threshold: float = 0.030,
+    min_visible_pixels: int = 500,
+    bbox_pad: int = 8,
+) -> Tuple[np.ndarray, Dict[str, Any]]:
+    """
+    Evaluates every visible CAD part using Structural Gradient Score
+    (Gradient_SSIM * min(Energy_Ratio, 1.0)), draws Green (Present) or Red
+    (Absent) contours onto the real photograph, and returns the annotated image
+    plus structured JSON results.
+    """
+    parts = load_parts_from_json(json_path)
+    annotated_img = real_img.copy()
+    results: Dict[str, Any] = {}
+
+    for part in parts:
+        part_name = part["Name"]
+        stencil_val = int(part["StencilValue"])
+
+        bbox, part_mask = extract_part_bbox(
+            warped_mask=warped_mask,
+            stencil_value=stencil_val,
+            pad=bbox_pad,
+            min_pixels=min_visible_pixels,
+        )
+
+        if bbox is None:
+            continue
+
+        search_px = 0 if part_name.lower() == "box" else 12
+        metrics = compute_part_structural_metrics(
+            warped_cad=warped_cad,
+            real_img=real_img,
+            part_mask=part_mask,
+            bbox=bbox,
+            local_search_px=search_px,
+        )
+
+        score = metrics["structural_score"]
+        is_present = score >= score_threshold
+        status = "Present" if is_present else "Absent"
+
+        results[part_name] = {
+            "StencilValue": stencil_val,
+            "Status": status,
+            "Structural_Score": round(score, 4),
+            "SSIM_Score": round(metrics["grad_ssim"], 4),
+            "Gradient_Energy_Ratio": round(metrics["energy_ratio"], 3),
+            "Gradient_Density": round(metrics["grad_density"], 3),
+            "Local_Shift_px": metrics["local_shift"],
+            "BBox": list(bbox),
+            "VisiblePixels": int(cv2.countNonZero(part_mask)),
+        }
+
+        color = (0, 220, 0) if is_present else (0, 0, 255)
+        thickness = 2 if is_present else 4
+
+        contours, _ = cv2.findContours(
+            part_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
+        )
+        cv2.drawContours(annotated_img, contours, -1, color, thickness)
+
+        x1, y1, _, _ = bbox
+        label = f"{part_name}: {score:.3f}"
+        label_y = max(28, y1 - 8)
+
+        (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.55, 2)
+        cv2.rectangle(
+            annotated_img,
+            (x1, label_y - th - 6),
+            (x1 + tw + 6, label_y + 4),
+            (20, 20, 20),
+            -1,
+        )
+        cv2.putText(
+            annotated_img,
+            label,
+            (x1 + 3, label_y - 1),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.55,
+            color,
+            2,
+            cv2.LINE_AA,
+        )
+
+    cv2.rectangle(annotated_img, (10, 10), (500, 88), (20, 20, 20), -1)
+    cv2.putText(
+        annotated_img,
+        f"GREEN = Present (Score >= {score_threshold:.3f})",
+        (20, 40),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.65,
+        (0, 220, 0),
+        2,
+        cv2.LINE_AA,
+    )
+    cv2.putText(
+        annotated_img,
+        f"RED   = Absent  (Score <  {score_threshold:.3f})",
+        (20, 72),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.65,
+        (0, 0, 255),
+        2,
+        cv2.LINE_AA,
+    )
+
+    return annotated_img, results
+
+
+def run_pipeline_for_image(
+    cad_path: Path,
+    mask_path: Path,
+    real_path: Path,
+    json_path: Path,
+    output_dir: Path,
+    score_threshold: float = 0.030,
+    min_visible_pixels: int = 500,
+) -> Dict[str, Any]:
+    """
+    Runs Steps 1-3 for a single real photograph and saves visual + JSON outputs.
+    """
+    stem = real_path.stem
+    print(f"\n=== Processing {real_path.name} ===")
+
+    H, warped_cad, debug = align_cad_to_real(
+        cad_path=str(cad_path),
+        real_path=str(real_path),
+    )
+
+    real_img = cv2.imread(str(real_path))
+    stencil_mask = load_stencil_mask(str(mask_path))
+    warped_mask = warp_mask_to_real(stencil_mask, H, real_img.shape[:2])
+
+    annotated_result, report_dict = verify_parts_and_visualize(
+        real_img=real_img,
+        warped_cad=warped_cad,
+        warped_mask=warped_mask,
+        json_path=str(json_path),
+        score_threshold=score_threshold,
+        min_visible_pixels=min_visible_pixels,
+    )
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    cv2.imwrite(str(output_dir / f"{stem}_step1_overlay.png"), debug["blended_overlay"])
+    cv2.imwrite(str(output_dir / f"{stem}_step3_result.png"), annotated_result)
+
+    report_path = output_dir / f"{stem}_step3_report.json"
+    with open(report_path, "w", encoding="utf-8") as f:
+        json.dump(report_dict, f, indent=4)
+
+    return report_dict
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Run CAD-to-Real part verification (Steps 1-3)."
+    )
+    parser.add_argument("--cad", default="FG_00.png", help="CAD render path")
+    parser.add_argument("--mask", default="Mask_00_00.bmp", help="Stencil mask path")
+    parser.add_argument("--json", default="0000.json", help="Part metadata JSON path")
+    parser.add_argument(
+        "--reals",
+        nargs="+",
+        default=[
+            "BG_00.png",
+            "BG_00_TestImage.png",
+            "BG_00_TestImage2.png",
+            "BG_00_TestImage3.png",
+        ],
+        help="Real/test image paths",
+    )
+    parser.add_argument("--out-dir", default="outputs", help="Output directory")
+    parser.add_argument("--score-threshold", type=float, default=0.030)
+    parser.add_argument("--min-pixels", type=int, default=500)
+    args = parser.parse_args()
+
+    out_dir = Path(args.out_dir)
+    all_reports: Dict[str, Any] = {}
+
+    for real_name in args.reals:
+        real_path = Path(real_name)
+        report = run_pipeline_for_image(
+            cad_path=Path(args.cad),
+            mask_path=Path(args.mask),
+            real_path=real_path,
+            json_path=Path(args.json),
+            output_dir=out_dir,
+            score_threshold=args.score_threshold,
+            min_visible_pixels=args.min_pixels,
+        )
+        all_reports[real_path.name] = report
+
+        absent = [k for k, v in report.items() if v["Status"] == "Absent"]
+        print(f"Visible parts: {len(report)} | Absent: {absent}")
+
+    summary_path = out_dir / "summary_report.json"
+    with open(summary_path, "w", encoding="utf-8") as f:
+        json.dump(all_reports, f, indent=4)
+    print(f"\n[SUCCESS] Saved all outputs to '{out_dir}/'.")
+
+
+if __name__ == "__main__":
+    main()
