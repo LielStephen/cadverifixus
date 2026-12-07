@@ -1,1418 +1,1956 @@
 {
+  "pipeline_version": "2.0.0",
+  "cad_cache_build_ms": 576.65,
+  "config": {
+    "min_visible_pixels": 500,
+    "cad_fg_threshold": 5,
+    "coarse_scale": 0.125,
+    "scale_candidates": [
+      0.9,
+      0.95,
+      1.0,
+      1.05,
+      1.1
+    ],
+    "angle_candidates": [
+      0.0
+    ],
+    "ecc_medium_scale": 0.25,
+    "ecc_fine_scale": 0.5,
+    "ecc_max_iters": 100,
+    "ecc_eps": 1e-05,
+    "verify_scale": 1.0,
+    "bbox_pad_px": 8,
+    "fastener_search_radius_px": 12,
+    "gradient_floor": 25.0,
+    "gms_stability_c": 170.0,
+    "structural_pass_thresh": 0.03,
+    "absent_structural_thresh": 0.01,
+    "absent_energy_thresh": 0.25,
+    "corrupted_gms_mean_thresh": 0.52,
+    "min_front_fastener_pixels": 5000,
+    "min_signed_orient_cosine": 0.65,
+    "min_rot_corr_gain_misplaced": 0.065,
+    "max_ncc_best_misplaced": 0.1,
+    "cad_front_width_mm": 150.0
+  },
+  "results": {
     "BG_00.png": {
-        "timing_ms": {
-            "alignment_ms": 11581.6,
-            "verification_ms": 1226.6,
-            "total_ms": 12944.9
+      "image": "BG_00.png",
+      "verdict": "PASS",
+      "visible_parts_checked": 14,
+      "defect_count": 0,
+      "status_counts": {
+        "Present": 14,
+        "Absent": 0,
+        "Corrupted": 0,
+        "Misplaced": 0
+      },
+      "mm_per_pixel": 0.07924,
+      "timing_ms": {
+        "alignment_ms": 9122.12,
+        "verification_ms": 1749.34,
+        "total_ms": 10871.46
+      },
+      "alignment": {
+        "coarse_zncc": 0.6595,
+        "coarse_best_scale": 1.0,
+        "coarse_best_angle_deg": 0.0,
+        "ecc_medium_cc": 0.6606,
+        "ecc_fine_cc": 0.5001,
+        "alignment_ms": 9122.12,
+        "homography_cad_to_real": [
+          [
+            0.987094,
+            0.021862,
+            -33.44075
+          ],
+          [
+            -0.017911,
+            1.014003,
+            4.012416
+          ],
+          [
+            -1.2e-05,
+            8e-06,
+            1.0
+          ]
+        ]
+      },
+      "parts": {
+        "box": {
+          "Status": "Present",
+          "Is_Fastener": false,
+          "Structural_Score": 0.1817,
+          "SSIM_Score": 0.2165,
+          "Gradient_Energy_Ratio": 0.8395,
+          "Gradient_Density": 0.128,
+          "GMS_Mean": 0.79,
+          "GMSD": 0.2241,
+          "Orientation_Cosine": 0.915,
+          "Rotation_Corr_Gain": 0.0,
+          "Estimated_Rotation_deg": 0,
+          "Shift_dx_px": 0.0,
+          "Shift_dy_px": 0.0,
+          "Shift_Magnitude_px": 0.0,
+          "Shift_Magnitude_mm": 0.0,
+          "NCC_Zero_Shift": 0.0,
+          "NCC_Best_Shift": 0.0,
+          "BBox": [
+            1225,
+            150,
+            3121,
+            2139
+          ],
+          "Centroid_xy": [
+            2140,
+            1131
+          ],
+          "VisiblePixels": 2811437,
+          "StencilValue": 2
         },
-        "alignment": {
-            "coarse_ncc": 0.6595,
-            "ecc_scores": [
-                0.6532,
-                0.4965
-            ],
-            "mm_per_pixel": 0.08021
+        "large_washer_5": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.092,
+          "SSIM_Score": 0.1146,
+          "Gradient_Energy_Ratio": 0.8033,
+          "Gradient_Density": 0.339,
+          "GMS_Mean": 0.6577,
+          "GMSD": 0.2896,
+          "Orientation_Cosine": 0.9126,
+          "Rotation_Corr_Gain": 0.0,
+          "Estimated_Rotation_deg": 0,
+          "Shift_dx_px": 1.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 12.04,
+          "Shift_Magnitude_mm": 0.954,
+          "NCC_Zero_Shift": -0.0205,
+          "NCC_Best_Shift": 0.098,
+          "BBox": [
+            1503,
+            1899,
+            1756,
+            2075
+          ],
+          "Centroid_xy": [
+            1629,
+            1969
+          ],
+          "VisiblePixels": 14106,
+          "StencilValue": 6
         },
-        "parts": {
-            "box": {
-                "Status": "Present",
-                "Structural_Score": 0.1691,
-                "SSIM_Score": 0.2168,
-                "Gradient_Energy_Ratio": 0.7801,
-                "Gradient_Density": 0.121,
-                "Orientation_Cosine": 0.9083,
-                "Rotation_Corr_Gain": 0.0,
-                "Estimated_Rotation_deg": 0,
-                "Shift_dx_px": 0,
-                "Shift_dy_px": 0,
-                "Shift_Magnitude_px": 0.0,
-                "Shift_Magnitude_mm": 0.0,
-                "NCC_Zero_Shift": 0.0,
-                "NCC_Best_Shift": 0.0,
-                "StencilValue": 2,
-                "BBox": [
-                    1225,
-                    148,
-                    3099,
-                    2141
-                ],
-                "VisiblePixels": 2777660
-            },
-            "large_washer_5": {
-                "Status": "Present",
-                "Structural_Score": 0.104,
-                "SSIM_Score": 0.1287,
-                "Gradient_Energy_Ratio": 0.8085,
-                "Gradient_Density": 0.33,
-                "Orientation_Cosine": 0.9141,
-                "Rotation_Corr_Gain": 0.0,
-                "Estimated_Rotation_deg": 0,
-                "Shift_dx_px": 1,
-                "Shift_dy_px": 9,
-                "Shift_Magnitude_px": 9.06,
-                "Shift_Magnitude_mm": 0.726,
-                "NCC_Zero_Shift": 0.0148,
-                "NCC_Best_Shift": 0.1013,
-                "StencilValue": 6,
-                "BBox": [
-                    1503,
-                    1902,
-                    1752,
-                    2076
-                ],
-                "VisiblePixels": 13904
-            },
-            "large_washer_4": {
-                "Status": "Present",
-                "Structural_Score": 0.0943,
-                "SSIM_Score": 0.0943,
-                "Gradient_Energy_Ratio": 1.0003,
-                "Gradient_Density": 0.306,
-                "Orientation_Cosine": 0.9168,
-                "Rotation_Corr_Gain": 0.0,
-                "Estimated_Rotation_deg": 0,
-                "Shift_dx_px": -2,
-                "Shift_dy_px": 11,
-                "Shift_Magnitude_px": 11.18,
-                "Shift_Magnitude_mm": 0.897,
-                "NCC_Zero_Shift": 0.0673,
-                "NCC_Best_Shift": 0.206,
-                "StencilValue": 7,
-                "BBox": [
-                    1381,
-                    911,
-                    1684,
-                    1189
-                ],
-                "VisiblePixels": 26235
-            },
-            "large_washer_3": {
-                "Status": "Present",
-                "Structural_Score": 0.0833,
-                "SSIM_Score": 0.103,
-                "Gradient_Energy_Ratio": 0.8081,
-                "Gradient_Density": 0.37,
-                "Orientation_Cosine": 0.8118,
-                "Rotation_Corr_Gain": 0.0005,
-                "Estimated_Rotation_deg": 180,
-                "Shift_dx_px": 12,
-                "Shift_dy_px": 3,
-                "Shift_Magnitude_px": 12.37,
-                "Shift_Magnitude_mm": 0.992,
-                "NCC_Zero_Shift": 0.0476,
-                "NCC_Best_Shift": 0.1162,
-                "StencilValue": 8,
-                "BBox": [
-                    2543,
-                    1851,
-                    2789,
-                    2041
-                ],
-                "VisiblePixels": 12665
-            },
-            "large_washer_2": {
-                "Status": "Present",
-                "Structural_Score": 0.0793,
-                "SSIM_Score": 0.0793,
-                "Gradient_Energy_Ratio": 1.0926,
-                "Gradient_Density": 0.382,
-                "Orientation_Cosine": 0.8447,
-                "Rotation_Corr_Gain": 0.0228,
-                "Estimated_Rotation_deg": 180,
-                "Shift_dx_px": 6,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 13.42,
-                "Shift_Magnitude_mm": 1.076,
-                "NCC_Zero_Shift": 0.0805,
-                "NCC_Best_Shift": 0.2068,
-                "StencilValue": 9,
-                "BBox": [
-                    2026,
-                    1432,
-                    2295,
-                    1659
-                ],
-                "VisiblePixels": 17535
-            },
-            "large_washer_1": {
-                "Status": "Present",
-                "Structural_Score": 0.1309,
-                "SSIM_Score": 0.1309,
-                "Gradient_Energy_Ratio": 1.146,
-                "Gradient_Density": 0.402,
-                "Orientation_Cosine": 0.8403,
-                "Rotation_Corr_Gain": 0.0155,
-                "Estimated_Rotation_deg": 180,
-                "Shift_dx_px": -1,
-                "Shift_dy_px": 9,
-                "Shift_Magnitude_px": 9.06,
-                "Shift_Magnitude_mm": 0.726,
-                "NCC_Zero_Shift": 0.0802,
-                "NCC_Best_Shift": 0.2386,
-                "StencilValue": 10,
-                "BBox": [
-                    2655,
-                    860,
-                    2953,
-                    1138
-                ],
-                "VisiblePixels": 24648
-            },
-            "M8_nuts_3": {
-                "Status": "Present",
-                "Structural_Score": 0.0683,
-                "SSIM_Score": 0.0683,
-                "Gradient_Energy_Ratio": 1.3758,
-                "Gradient_Density": 0.321,
-                "Orientation_Cosine": 0.6839,
-                "Rotation_Corr_Gain": 0.0293,
-                "Estimated_Rotation_deg": -100,
-                "Shift_dx_px": -12,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 16.97,
-                "Shift_Magnitude_mm": 1.361,
-                "NCC_Zero_Shift": 0.0421,
-                "NCC_Best_Shift": 0.3145,
-                "StencilValue": 16,
-                "BBox": [
-                    2573,
-                    608,
-                    2662,
-                    739
-                ],
-                "VisiblePixels": 6932
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.019": {
-                "Status": "Present",
-                "Structural_Score": 0.0796,
-                "SSIM_Score": 0.0796,
-                "Gradient_Energy_Ratio": 1.5303,
-                "Gradient_Density": 0.488,
-                "Orientation_Cosine": 0.9146,
-                "Rotation_Corr_Gain": 0.0404,
-                "Estimated_Rotation_deg": 20,
-                "Shift_dx_px": 12,
-                "Shift_dy_px": 2,
-                "Shift_Magnitude_px": 12.17,
-                "Shift_Magnitude_mm": 0.976,
-                "NCC_Zero_Shift": 0.0012,
-                "NCC_Best_Shift": 0.0793,
-                "StencilValue": 22,
-                "BBox": [
-                    2579,
-                    1884,
-                    2769,
-                    2058
-                ],
-                "VisiblePixels": 20491
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.020": {
-                "Status": "Present",
-                "Structural_Score": 0.0403,
-                "SSIM_Score": 0.0403,
-                "Gradient_Energy_Ratio": 1.5099,
-                "Gradient_Density": 0.5,
-                "Orientation_Cosine": 0.929,
-                "Rotation_Corr_Gain": 0.0103,
-                "Estimated_Rotation_deg": 20,
-                "Shift_dx_px": 11,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 16.28,
-                "Shift_Magnitude_mm": 1.306,
-                "NCC_Zero_Shift": 0.0447,
-                "NCC_Best_Shift": 0.1339,
-                "StencilValue": 23,
-                "BBox": [
-                    2067,
-                    1470,
-                    2264,
-                    1670
-                ],
-                "VisiblePixels": 25326
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.021": {
-                "Status": "Present",
-                "Structural_Score": 0.1053,
-                "SSIM_Score": 0.1053,
-                "Gradient_Energy_Ratio": 1.3291,
-                "Gradient_Density": 0.475,
-                "Orientation_Cosine": 0.8881,
-                "Rotation_Corr_Gain": 0.0216,
-                "Estimated_Rotation_deg": 40,
-                "Shift_dx_px": -10,
-                "Shift_dy_px": 2,
-                "Shift_Magnitude_px": 10.2,
-                "Shift_Magnitude_mm": 0.818,
-                "NCC_Zero_Shift": 0.0493,
-                "NCC_Best_Shift": 0.15,
-                "StencilValue": 24,
-                "BBox": [
-                    2696,
-                    914,
-                    2933,
-                    1128
-                ],
-                "VisiblePixels": 32217
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.017": {
-                "Status": "Present",
-                "Structural_Score": 0.0536,
-                "SSIM_Score": 0.0536,
-                "Gradient_Energy_Ratio": 1.2789,
-                "Gradient_Density": 0.426,
-                "Orientation_Cosine": 0.8639,
-                "Rotation_Corr_Gain": 0.0466,
-                "Estimated_Rotation_deg": -160,
-                "Shift_dx_px": -2,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 12.17,
-                "Shift_Magnitude_mm": 0.976,
-                "NCC_Zero_Shift": -0.0164,
-                "NCC_Best_Shift": 0.0719,
-                "StencilValue": 25,
-                "BBox": [
-                    1427,
-                    955,
-                    1635,
-                    1188
-                ],
-                "VisiblePixels": 32641
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.018": {
-                "Status": "Present",
-                "Structural_Score": 0.0635,
-                "SSIM_Score": 0.0635,
-                "Gradient_Energy_Ratio": 1.5062,
-                "Gradient_Density": 0.464,
-                "Orientation_Cosine": 0.9183,
-                "Rotation_Corr_Gain": 0.0024,
-                "Estimated_Rotation_deg": 180,
-                "Shift_dx_px": 8,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 14.42,
-                "Shift_Magnitude_mm": 1.157,
-                "NCC_Zero_Shift": -0.0098,
-                "NCC_Best_Shift": 0.0303,
-                "StencilValue": 26,
-                "BBox": [
-                    1542,
-                    1936,
-                    1713,
-                    2111
-                ],
-                "VisiblePixels": 20114
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.003": {
-                "Status": "Present",
-                "Structural_Score": 0.0909,
-                "SSIM_Score": 0.0909,
-                "Gradient_Energy_Ratio": 1.2298,
-                "Gradient_Density": 0.677,
-                "Orientation_Cosine": 0.8031,
-                "Rotation_Corr_Gain": 0.0882,
-                "Estimated_Rotation_deg": 100,
-                "Shift_dx_px": -10,
-                "Shift_dy_px": 10,
-                "Shift_Magnitude_px": 14.14,
-                "Shift_Magnitude_mm": 1.134,
-                "NCC_Zero_Shift": -0.1571,
-                "NCC_Best_Shift": 0.1325,
-                "StencilValue": 27,
-                "BBox": [
-                    1216,
-                    882,
-                    1269,
-                    1032
-                ],
-                "VisiblePixels": 3243
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.028": {
-                "Status": "Present",
-                "Structural_Score": 0.0943,
-                "SSIM_Score": 0.0943,
-                "Gradient_Energy_Ratio": 1.4666,
-                "Gradient_Density": 0.67,
-                "Orientation_Cosine": 0.4485,
-                "Rotation_Corr_Gain": 0.4114,
-                "Estimated_Rotation_deg": -100,
-                "Shift_dx_px": -12,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 16.97,
-                "Shift_Magnitude_mm": 1.361,
-                "NCC_Zero_Shift": 0.0923,
-                "NCC_Best_Shift": 0.495,
-                "StencilValue": 32,
-                "BBox": [
-                    2489,
-                    636,
-                    2603,
-                    718
-                ],
-                "VisiblePixels": 5881
-            }
+        "large_washer_4": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.097,
+          "SSIM_Score": 0.097,
+          "Gradient_Energy_Ratio": 1.0006,
+          "Gradient_Density": 0.306,
+          "GMS_Mean": 0.6545,
+          "GMSD": 0.2901,
+          "Orientation_Cosine": 0.9139,
+          "Rotation_Corr_Gain": 0.0036,
+          "Estimated_Rotation_deg": 180,
+          "Shift_dx_px": -3.0,
+          "Shift_dy_px": 11.0,
+          "Shift_Magnitude_px": 11.4,
+          "Shift_Magnitude_mm": 0.903,
+          "NCC_Zero_Shift": 0.0635,
+          "NCC_Best_Shift": 0.2016,
+          "BBox": [
+            1380,
+            910,
+            1685,
+            1188
+          ],
+          "Centroid_xy": [
+            1535,
+            1021
+          ],
+          "VisiblePixels": 26140,
+          "StencilValue": 7
+        },
+        "large_washer_3": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0945,
+          "SSIM_Score": 0.1057,
+          "Gradient_Energy_Ratio": 0.8945,
+          "Gradient_Density": 0.399,
+          "GMS_Mean": 0.6656,
+          "GMSD": 0.2753,
+          "Orientation_Cosine": 0.8464,
+          "Rotation_Corr_Gain": 0.0,
+          "Estimated_Rotation_deg": 0,
+          "Shift_dx_px": 1.0,
+          "Shift_dy_px": 3.0,
+          "Shift_Magnitude_px": 3.16,
+          "Shift_Magnitude_mm": 0.251,
+          "NCC_Zero_Shift": 0.1144,
+          "NCC_Best_Shift": 0.1366,
+          "BBox": [
+            2560,
+            1857,
+            2813,
+            2050
+          ],
+          "Centroid_xy": [
+            2676,
+            1924
+          ],
+          "VisiblePixels": 13222,
+          "StencilValue": 8
+        },
+        "large_washer_2": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0759,
+          "SSIM_Score": 0.0759,
+          "Gradient_Energy_Ratio": 1.1111,
+          "Gradient_Density": 0.397,
+          "GMS_Mean": 0.6369,
+          "GMSD": 0.2978,
+          "Orientation_Cosine": 0.8719,
+          "Rotation_Corr_Gain": 0.013,
+          "Estimated_Rotation_deg": 180,
+          "Shift_dx_px": -1.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 12.04,
+          "Shift_Magnitude_mm": 0.954,
+          "NCC_Zero_Shift": 0.0493,
+          "NCC_Best_Shift": 0.2054,
+          "BBox": [
+            2031,
+            1431,
+            2305,
+            1660
+          ],
+          "Centroid_xy": [
+            2161,
+            1514
+          ],
+          "VisiblePixels": 17802,
+          "StencilValue": 9
+        },
+        "large_washer_1": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.1258,
+          "SSIM_Score": 0.1258,
+          "Gradient_Energy_Ratio": 1.13,
+          "Gradient_Density": 0.386,
+          "GMS_Mean": 0.6506,
+          "GMSD": 0.2895,
+          "Orientation_Cosine": 0.8517,
+          "Rotation_Corr_Gain": 0.0,
+          "Estimated_Rotation_deg": 0,
+          "Shift_dx_px": -12.0,
+          "Shift_dy_px": 10.0,
+          "Shift_Magnitude_px": 15.62,
+          "Shift_Magnitude_mm": 1.238,
+          "NCC_Zero_Shift": 0.0823,
+          "NCC_Best_Shift": 0.2327,
+          "BBox": [
+            2668,
+            860,
+            2974,
+            1139
+          ],
+          "Centroid_xy": [
+            2806,
+            971
+          ],
+          "VisiblePixels": 25270,
+          "StencilValue": 10
+        },
+        "M8_nuts_3": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.086,
+          "SSIM_Score": 0.086,
+          "Gradient_Energy_Ratio": 1.4879,
+          "Gradient_Density": 0.369,
+          "GMS_Mean": 0.591,
+          "GMSD": 0.3176,
+          "Orientation_Cosine": 0.7661,
+          "Rotation_Corr_Gain": 0.0,
+          "Estimated_Rotation_deg": 0,
+          "Shift_dx_px": -10.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 15.62,
+          "Shift_Magnitude_mm": 1.238,
+          "NCC_Zero_Shift": -0.0867,
+          "NCC_Best_Shift": 0.2264,
+          "BBox": [
+            2582,
+            608,
+            2673,
+            739
+          ],
+          "Centroid_xy": [
+            2630,
+            673
+          ],
+          "VisiblePixels": 7027,
+          "StencilValue": 16
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.019": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0805,
+          "SSIM_Score": 0.0805,
+          "Gradient_Energy_Ratio": 1.6717,
+          "Gradient_Density": 0.502,
+          "GMS_Mean": 0.6191,
+          "GMSD": 0.2929,
+          "Orientation_Cosine": 0.9001,
+          "Rotation_Corr_Gain": 0.0446,
+          "Estimated_Rotation_deg": 20,
+          "Shift_dx_px": -8.0,
+          "Shift_dy_px": -5.0,
+          "Shift_Magnitude_px": 9.43,
+          "Shift_Magnitude_mm": 0.748,
+          "NCC_Zero_Shift": 0.0586,
+          "NCC_Best_Shift": 0.0811,
+          "BBox": [
+            2597,
+            1890,
+            2793,
+            2067
+          ],
+          "Centroid_xy": [
+            2694,
+            1979
+          ],
+          "VisiblePixels": 21259,
+          "StencilValue": 22
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.020": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0432,
+          "SSIM_Score": 0.0432,
+          "Gradient_Energy_Ratio": 1.4693,
+          "Gradient_Density": 0.488,
+          "GMS_Mean": 0.601,
+          "GMSD": 0.2984,
+          "Orientation_Cosine": 0.9302,
+          "Rotation_Corr_Gain": 0.0099,
+          "Estimated_Rotation_deg": 20,
+          "Shift_dx_px": 4.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 12.65,
+          "Shift_Magnitude_mm": 1.002,
+          "NCC_Zero_Shift": 0.0416,
+          "NCC_Best_Shift": 0.1305,
+          "BBox": [
+            2072,
+            1470,
+            2273,
+            1671
+          ],
+          "Centroid_xy": [
+            2171,
+            1571
+          ],
+          "VisiblePixels": 25945,
+          "StencilValue": 23
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.021": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.1021,
+          "SSIM_Score": 0.1021,
+          "Gradient_Energy_Ratio": 1.3318,
+          "Gradient_Density": 0.476,
+          "GMS_Mean": 0.6258,
+          "GMSD": 0.2891,
+          "Orientation_Cosine": 0.8955,
+          "Rotation_Corr_Gain": 0.0187,
+          "Estimated_Rotation_deg": 40,
+          "Shift_dx_px": -9.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 15.0,
+          "Shift_Magnitude_mm": 1.189,
+          "NCC_Zero_Shift": 0.0444,
+          "NCC_Best_Shift": 0.1321,
+          "BBox": [
+            2709,
+            913,
+            2954,
+            1129
+          ],
+          "Centroid_xy": [
+            2832,
+            1021
+          ],
+          "VisiblePixels": 33161,
+          "StencilValue": 24
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.017": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0536,
+          "SSIM_Score": 0.0536,
+          "Gradient_Energy_Ratio": 1.2791,
+          "Gradient_Density": 0.428,
+          "GMS_Mean": 0.6072,
+          "GMSD": 0.2938,
+          "Orientation_Cosine": 0.8674,
+          "Rotation_Corr_Gain": 0.0437,
+          "Estimated_Rotation_deg": 20,
+          "Shift_dx_px": -12.0,
+          "Shift_dy_px": 5.0,
+          "Shift_Magnitude_px": 13.0,
+          "Shift_Magnitude_mm": 1.03,
+          "NCC_Zero_Shift": -0.0138,
+          "NCC_Best_Shift": 0.0672,
+          "BBox": [
+            1426,
+            954,
+            1636,
+            1187
+          ],
+          "Centroid_xy": [
+            1530,
+            1071
+          ],
+          "VisiblePixels": 32512,
+          "StencilValue": 25
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.018": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.051,
+          "SSIM_Score": 0.051,
+          "Gradient_Energy_Ratio": 1.5086,
+          "Gradient_Density": 0.456,
+          "GMS_Mean": 0.6217,
+          "GMSD": 0.2944,
+          "Orientation_Cosine": 0.921,
+          "Rotation_Corr_Gain": 0.0002,
+          "Estimated_Rotation_deg": 180,
+          "Shift_dx_px": 7.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 13.89,
+          "Shift_Magnitude_mm": 1.101,
+          "NCC_Zero_Shift": -0.0486,
+          "NCC_Best_Shift": 0.0219,
+          "BBox": [
+            1542,
+            1933,
+            1716,
+            2110
+          ],
+          "Centroid_xy": [
+            1629,
+            2022
+          ],
+          "VisiblePixels": 20354,
+          "StencilValue": 26
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.003": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0886,
+          "SSIM_Score": 0.0886,
+          "Gradient_Energy_Ratio": 1.2256,
+          "Gradient_Density": 0.67,
+          "GMS_Mean": 0.6387,
+          "GMSD": 0.2808,
+          "Orientation_Cosine": 0.8104,
+          "Rotation_Corr_Gain": 0.0916,
+          "Estimated_Rotation_deg": 100,
+          "Shift_dx_px": -9.0,
+          "Shift_dy_px": 11.0,
+          "Shift_Magnitude_px": 14.21,
+          "Shift_Magnitude_mm": 1.126,
+          "NCC_Zero_Shift": -0.1646,
+          "NCC_Best_Shift": 0.134,
+          "BBox": [
+            1216,
+            882,
+            1269,
+            1031
+          ],
+          "Centroid_xy": [
+            1239,
+            961
+          ],
+          "VisiblePixels": 3177,
+          "StencilValue": 27
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.028": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0943,
+          "SSIM_Score": 0.0943,
+          "Gradient_Energy_Ratio": 1.3722,
+          "Gradient_Density": 0.653,
+          "GMS_Mean": 0.5792,
+          "GMSD": 0.3239,
+          "Orientation_Cosine": 0.4455,
+          "Rotation_Corr_Gain": 0.4243,
+          "Estimated_Rotation_deg": -80,
+          "Shift_dx_px": -12.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 16.97,
+          "Shift_Magnitude_mm": 1.345,
+          "NCC_Zero_Shift": 0.0587,
+          "NCC_Best_Shift": 0.4756,
+          "BBox": [
+            2496,
+            635,
+            2613,
+            718
+          ],
+          "Centroid_xy": [
+            2554,
+            676
+          ],
+          "VisiblePixels": 6007,
+          "StencilValue": 32
         }
+      }
     },
     "BG_00_TestImage.png": {
-        "timing_ms": {
-            "alignment_ms": 9862.3,
-            "verification_ms": 1215.9,
-            "total_ms": 11215.7
+      "image": "BG_00_TestImage.png",
+      "verdict": "FAIL",
+      "visible_parts_checked": 14,
+      "defect_count": 2,
+      "status_counts": {
+        "Present": 12,
+        "Absent": 2,
+        "Corrupted": 0,
+        "Misplaced": 0
+      },
+      "mm_per_pixel": 0.07899,
+      "timing_ms": {
+        "alignment_ms": 9507.8,
+        "verification_ms": 1668.86,
+        "total_ms": 11176.66
+      },
+      "alignment": {
+        "coarse_zncc": 0.6158,
+        "coarse_best_scale": 1.0,
+        "coarse_best_angle_deg": 0.0,
+        "ecc_medium_cc": 0.6017,
+        "ecc_fine_cc": 0.407,
+        "alignment_ms": 9507.8,
+        "homography_cad_to_real": [
+          [
+            0.988299,
+            0.025875,
+            -37.109463
+          ],
+          [
+            -0.019481,
+            1.019984,
+            2.376253
+          ],
+          [
+            -1.3e-05,
+            1.1e-05,
+            1.0
+          ]
+        ]
+      },
+      "parts": {
+        "box": {
+          "Status": "Present",
+          "Is_Fastener": false,
+          "Structural_Score": 0.1773,
+          "SSIM_Score": 0.2113,
+          "Gradient_Energy_Ratio": 0.839,
+          "Gradient_Density": 0.128,
+          "GMS_Mean": 0.7886,
+          "GMSD": 0.2252,
+          "Orientation_Cosine": 0.9165,
+          "Rotation_Corr_Gain": 0.0,
+          "Estimated_Rotation_deg": 0,
+          "Shift_dx_px": 0.0,
+          "Shift_dy_px": 0.0,
+          "Shift_Magnitude_px": 0.0,
+          "Shift_Magnitude_mm": 0.0,
+          "NCC_Zero_Shift": 0.0,
+          "NCC_Best_Shift": 0.0,
+          "BBox": [
+            1225,
+            146,
+            3128,
+            2137
+          ],
+          "Centroid_xy": [
+            2142,
+            1128
+          ],
+          "VisiblePixels": 2821631,
+          "StencilValue": 2
         },
-        "alignment": {
-            "coarse_ncc": 0.6158,
-            "ecc_scores": [
-                0.6017,
-                0.407
-            ],
-            "mm_per_pixel": 0.07899
+        "large_washer_5": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0962,
+          "SSIM_Score": 0.1164,
+          "Gradient_Energy_Ratio": 0.8266,
+          "Gradient_Density": 0.339,
+          "GMS_Mean": 0.6636,
+          "GMSD": 0.29,
+          "Orientation_Cosine": 0.8979,
+          "Rotation_Corr_Gain": 0.0,
+          "Estimated_Rotation_deg": 0,
+          "Shift_dx_px": 0.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 12.0,
+          "Shift_Magnitude_mm": 0.948,
+          "NCC_Zero_Shift": -0.0196,
+          "NCC_Best_Shift": 0.1005,
+          "BBox": [
+            1503,
+            1899,
+            1755,
+            2074
+          ],
+          "Centroid_xy": [
+            1629,
+            1968
+          ],
+          "VisiblePixels": 14015,
+          "StencilValue": 6
         },
-        "parts": {
-            "box": {
-                "Status": "Present",
-                "Structural_Score": 0.1737,
-                "SSIM_Score": 0.2071,
-                "Gradient_Energy_Ratio": 0.8389,
-                "Gradient_Density": 0.128,
-                "Orientation_Cosine": 0.9165,
-                "Rotation_Corr_Gain": 0.0,
-                "Estimated_Rotation_deg": 0,
-                "Shift_dx_px": 0,
-                "Shift_dy_px": 0,
-                "Shift_Magnitude_px": 0.0,
-                "Shift_Magnitude_mm": 0.0,
-                "NCC_Zero_Shift": 0.0,
-                "NCC_Best_Shift": 0.0,
-                "StencilValue": 2,
-                "BBox": [
-                    1225,
-                    146,
-                    3127,
-                    2136
-                ],
-                "VisiblePixels": 2821631
-            },
-            "large_washer_5": {
-                "Status": "Present",
-                "Structural_Score": 0.0978,
-                "SSIM_Score": 0.1183,
-                "Gradient_Energy_Ratio": 0.8267,
-                "Gradient_Density": 0.339,
-                "Orientation_Cosine": 0.8974,
-                "Rotation_Corr_Gain": 0.0,
-                "Estimated_Rotation_deg": 0,
-                "Shift_dx_px": 0,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 12.0,
-                "Shift_Magnitude_mm": 0.948,
-                "NCC_Zero_Shift": -0.0206,
-                "NCC_Best_Shift": 0.0999,
-                "StencilValue": 6,
-                "BBox": [
-                    1503,
-                    1899,
-                    1754,
-                    2073
-                ],
-                "VisiblePixels": 14015
-            },
-            "large_washer_4": {
-                "Status": "Present",
-                "Structural_Score": 0.0962,
-                "SSIM_Score": 0.0962,
-                "Gradient_Energy_Ratio": 1.0058,
-                "Gradient_Density": 0.306,
-                "Orientation_Cosine": 0.9083,
-                "Rotation_Corr_Gain": 0.0028,
-                "Estimated_Rotation_deg": 180,
-                "Shift_dx_px": -3,
-                "Shift_dy_px": 11,
-                "Shift_Magnitude_px": 11.4,
-                "Shift_Magnitude_mm": 0.901,
-                "NCC_Zero_Shift": 0.0642,
-                "NCC_Best_Shift": 0.2007,
-                "StencilValue": 7,
-                "BBox": [
-                    1380,
-                    911,
-                    1684,
-                    1187
-                ],
-                "VisiblePixels": 26154
-            },
-            "large_washer_3": {
-                "Status": "Present",
-                "Structural_Score": 0.0967,
-                "SSIM_Score": 0.107,
-                "Gradient_Energy_Ratio": 0.9039,
-                "Gradient_Density": 0.405,
-                "Orientation_Cosine": 0.8422,
-                "Rotation_Corr_Gain": 0.0,
-                "Estimated_Rotation_deg": 0,
-                "Shift_dx_px": 2,
-                "Shift_dy_px": 3,
-                "Shift_Magnitude_px": 3.61,
-                "Shift_Magnitude_mm": 0.285,
-                "NCC_Zero_Shift": 0.1162,
-                "NCC_Best_Shift": 0.1345,
-                "StencilValue": 8,
-                "BBox": [
-                    2559,
-                    1857,
-                    2812,
-                    2048
-                ],
-                "VisiblePixels": 13199
-            },
-            "large_washer_2": {
-                "Status": "Present",
-                "Structural_Score": 0.0813,
-                "SSIM_Score": 0.0813,
-                "Gradient_Energy_Ratio": 1.123,
-                "Gradient_Density": 0.397,
-                "Orientation_Cosine": 0.8638,
-                "Rotation_Corr_Gain": 0.014,
-                "Estimated_Rotation_deg": 20,
-                "Shift_dx_px": -1,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 12.04,
-                "Shift_Magnitude_mm": 0.951,
-                "NCC_Zero_Shift": 0.049,
-                "NCC_Best_Shift": 0.2053,
-                "StencilValue": 9,
-                "BBox": [
-                    2031,
-                    1432,
-                    2304,
-                    1659
-                ],
-                "VisiblePixels": 17826
-            },
-            "large_washer_1": {
-                "Status": "Absent",
-                "Structural_Score": 0.0006,
-                "SSIM_Score": 0.0191,
-                "Gradient_Energy_Ratio": 0.0306,
-                "Gradient_Density": 0.016,
-                "Orientation_Cosine": 0.5687,
-                "Rotation_Corr_Gain": 0.165,
-                "Estimated_Rotation_deg": 180,
-                "Shift_dx_px": -3,
-                "Shift_dy_px": -11,
-                "Shift_Magnitude_px": 11.4,
-                "Shift_Magnitude_mm": 0.901,
-                "NCC_Zero_Shift": -0.0813,
-                "NCC_Best_Shift": 0.0076,
-                "StencilValue": 10,
-                "BBox": [
-                    2671,
-                    859,
-                    2977,
-                    1139
-                ],
-                "VisiblePixels": 25526
-            },
-            "M8_nuts_3": {
-                "Status": "Present",
-                "Structural_Score": 0.0783,
-                "SSIM_Score": 0.0783,
-                "Gradient_Energy_Ratio": 1.4641,
-                "Gradient_Density": 0.371,
-                "Orientation_Cosine": 0.7792,
-                "Rotation_Corr_Gain": 0.0,
-                "Estimated_Rotation_deg": 0,
-                "Shift_dx_px": -12,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 16.97,
-                "Shift_Magnitude_mm": 1.34,
-                "NCC_Zero_Shift": -0.1154,
-                "NCC_Best_Shift": 0.1965,
-                "StencilValue": 16,
-                "BBox": [
-                    2585,
-                    606,
-                    2676,
-                    737
-                ],
-                "VisiblePixels": 7075
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.019": {
-                "Status": "Present",
-                "Structural_Score": 0.0833,
-                "SSIM_Score": 0.0833,
-                "Gradient_Energy_Ratio": 1.6733,
-                "Gradient_Density": 0.501,
-                "Orientation_Cosine": 0.9035,
-                "Rotation_Corr_Gain": 0.0423,
-                "Estimated_Rotation_deg": 20,
-                "Shift_dx_px": -7,
-                "Shift_dy_px": -5,
-                "Shift_Magnitude_px": 8.6,
-                "Shift_Magnitude_mm": 0.679,
-                "NCC_Zero_Shift": 0.058,
-                "NCC_Best_Shift": 0.0835,
-                "StencilValue": 22,
-                "BBox": [
-                    2596,
-                    1890,
-                    2791,
-                    2066
-                ],
-                "VisiblePixels": 21285
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.020": {
-                "Status": "Present",
-                "Structural_Score": 0.0417,
-                "SSIM_Score": 0.0417,
-                "Gradient_Energy_Ratio": 1.4818,
-                "Gradient_Density": 0.489,
-                "Orientation_Cosine": 0.9335,
-                "Rotation_Corr_Gain": 0.0038,
-                "Estimated_Rotation_deg": 20,
-                "Shift_dx_px": 4,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 12.65,
-                "Shift_Magnitude_mm": 0.999,
-                "NCC_Zero_Shift": 0.0323,
-                "NCC_Best_Shift": 0.125,
-                "StencilValue": 23,
-                "BBox": [
-                    2072,
-                    1470,
-                    2272,
-                    1670
-                ],
-                "VisiblePixels": 25871
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.021": {
-                "Status": "Absent",
-                "Structural_Score": 0.0001,
-                "SSIM_Score": 0.009,
-                "Gradient_Energy_Ratio": 0.0064,
-                "Gradient_Density": 0.003,
-                "Orientation_Cosine": 0.9166,
-                "Rotation_Corr_Gain": 0.019,
-                "Estimated_Rotation_deg": 180,
-                "Shift_dx_px": 12,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 16.97,
-                "Shift_Magnitude_mm": 1.34,
-                "NCC_Zero_Shift": -0.0722,
-                "NCC_Best_Shift": -0.0172,
-                "StencilValue": 24,
-                "BBox": [
-                    2712,
-                    913,
-                    2957,
-                    1128
-                ],
-                "VisiblePixels": 33367
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.017": {
-                "Status": "Present",
-                "Structural_Score": 0.0491,
-                "SSIM_Score": 0.0491,
-                "Gradient_Energy_Ratio": 1.2818,
-                "Gradient_Density": 0.427,
-                "Orientation_Cosine": 0.8676,
-                "Rotation_Corr_Gain": 0.0417,
-                "Estimated_Rotation_deg": 40,
-                "Shift_dx_px": -3,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 12.37,
-                "Shift_Magnitude_mm": 0.977,
-                "NCC_Zero_Shift": -0.0165,
-                "NCC_Best_Shift": 0.0635,
-                "StencilValue": 25,
-                "BBox": [
-                    1426,
-                    955,
-                    1635,
-                    1186
-                ],
-                "VisiblePixels": 32522
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.018": {
-                "Status": "Present",
-                "Structural_Score": 0.0533,
-                "SSIM_Score": 0.0533,
-                "Gradient_Energy_Ratio": 1.5024,
-                "Gradient_Density": 0.456,
-                "Orientation_Cosine": 0.9182,
-                "Rotation_Corr_Gain": 0.0004,
-                "Estimated_Rotation_deg": 180,
-                "Shift_dx_px": 8,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 14.42,
-                "Shift_Magnitude_mm": 1.139,
-                "NCC_Zero_Shift": -0.066,
-                "NCC_Best_Shift": 0.0203,
-                "StencilValue": 26,
-                "BBox": [
-                    1542,
-                    1933,
-                    1715,
-                    2107
-                ],
-                "VisiblePixels": 20241
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.003": {
-                "Status": "Present",
-                "Structural_Score": 0.0922,
-                "SSIM_Score": 0.0922,
-                "Gradient_Energy_Ratio": 1.2209,
-                "Gradient_Density": 0.669,
-                "Orientation_Cosine": 0.7842,
-                "Rotation_Corr_Gain": 0.1065,
-                "Estimated_Rotation_deg": 100,
-                "Shift_dx_px": -9,
-                "Shift_dy_px": 10,
-                "Shift_Magnitude_px": 13.45,
-                "Shift_Magnitude_mm": 1.063,
-                "NCC_Zero_Shift": -0.1668,
-                "NCC_Best_Shift": 0.1371,
-                "StencilValue": 27,
-                "BBox": [
-                    1216,
-                    883,
-                    1268,
-                    1031
-                ],
-                "VisiblePixels": 3193
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.028": {
-                "Status": "Present",
-                "Structural_Score": 0.0769,
-                "SSIM_Score": 0.0769,
-                "Gradient_Energy_Ratio": 1.3446,
-                "Gradient_Density": 0.638,
-                "Orientation_Cosine": 0.4551,
-                "Rotation_Corr_Gain": 0.4122,
-                "Estimated_Rotation_deg": -80,
-                "Shift_dx_px": -12,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 16.97,
-                "Shift_Magnitude_mm": 1.34,
-                "NCC_Zero_Shift": 0.0239,
-                "NCC_Best_Shift": 0.4404,
-                "StencilValue": 32,
-                "BBox": [
-                    2500,
-                    634,
-                    2616,
-                    716
-                ],
-                "VisiblePixels": 6028
-            }
+        "large_washer_4": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0958,
+          "SSIM_Score": 0.0958,
+          "Gradient_Energy_Ratio": 1.0058,
+          "Gradient_Density": 0.306,
+          "GMS_Mean": 0.6553,
+          "GMSD": 0.2884,
+          "Orientation_Cosine": 0.9082,
+          "Rotation_Corr_Gain": 0.0028,
+          "Estimated_Rotation_deg": 180,
+          "Shift_dx_px": -3.0,
+          "Shift_dy_px": 11.0,
+          "Shift_Magnitude_px": 11.4,
+          "Shift_Magnitude_mm": 0.901,
+          "NCC_Zero_Shift": 0.0653,
+          "NCC_Best_Shift": 0.2014,
+          "BBox": [
+            1380,
+            911,
+            1685,
+            1188
+          ],
+          "Centroid_xy": [
+            1536,
+            1021
+          ],
+          "VisiblePixels": 26154,
+          "StencilValue": 7
+        },
+        "large_washer_3": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0982,
+          "SSIM_Score": 0.1086,
+          "Gradient_Energy_Ratio": 0.9039,
+          "Gradient_Density": 0.405,
+          "GMS_Mean": 0.6672,
+          "GMSD": 0.2729,
+          "Orientation_Cosine": 0.8417,
+          "Rotation_Corr_Gain": 0.0,
+          "Estimated_Rotation_deg": 0,
+          "Shift_dx_px": 1.0,
+          "Shift_dy_px": 3.0,
+          "Shift_Magnitude_px": 3.16,
+          "Shift_Magnitude_mm": 0.25,
+          "NCC_Zero_Shift": 0.1151,
+          "NCC_Best_Shift": 0.1332,
+          "BBox": [
+            2559,
+            1857,
+            2813,
+            2049
+          ],
+          "Centroid_xy": [
+            2676,
+            1924
+          ],
+          "VisiblePixels": 13199,
+          "StencilValue": 8
+        },
+        "large_washer_2": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0798,
+          "SSIM_Score": 0.0798,
+          "Gradient_Energy_Ratio": 1.1229,
+          "Gradient_Density": 0.397,
+          "GMS_Mean": 0.6392,
+          "GMSD": 0.2963,
+          "Orientation_Cosine": 0.8635,
+          "Rotation_Corr_Gain": 0.0151,
+          "Estimated_Rotation_deg": 20,
+          "Shift_dx_px": -1.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 12.04,
+          "Shift_Magnitude_mm": 0.951,
+          "NCC_Zero_Shift": 0.0509,
+          "NCC_Best_Shift": 0.2064,
+          "BBox": [
+            2031,
+            1432,
+            2305,
+            1660
+          ],
+          "Centroid_xy": [
+            2161,
+            1514
+          ],
+          "VisiblePixels": 17826,
+          "StencilValue": 9
+        },
+        "large_washer_1": {
+          "Status": "Absent",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0006,
+          "SSIM_Score": 0.0196,
+          "Gradient_Energy_Ratio": 0.0305,
+          "Gradient_Density": 0.016,
+          "GMS_Mean": 0.5337,
+          "GMSD": 0.2866,
+          "Orientation_Cosine": 0.5686,
+          "Rotation_Corr_Gain": 0.1651,
+          "Estimated_Rotation_deg": 180,
+          "Shift_dx_px": -4.0,
+          "Shift_dy_px": -11.0,
+          "Shift_Magnitude_px": 11.7,
+          "Shift_Magnitude_mm": 0.925,
+          "NCC_Zero_Shift": -0.0823,
+          "NCC_Best_Shift": 0.0053,
+          "BBox": [
+            2671,
+            859,
+            2978,
+            1140
+          ],
+          "Centroid_xy": [
+            2809,
+            971
+          ],
+          "VisiblePixels": 25526,
+          "StencilValue": 10
+        },
+        "M8_nuts_3": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0803,
+          "SSIM_Score": 0.0803,
+          "Gradient_Energy_Ratio": 1.464,
+          "Gradient_Density": 0.371,
+          "GMS_Mean": 0.5787,
+          "GMSD": 0.322,
+          "Orientation_Cosine": 0.7787,
+          "Rotation_Corr_Gain": 0.0,
+          "Estimated_Rotation_deg": 0,
+          "Shift_dx_px": -12.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 16.97,
+          "Shift_Magnitude_mm": 1.34,
+          "NCC_Zero_Shift": -0.1123,
+          "NCC_Best_Shift": 0.1994,
+          "BBox": [
+            2585,
+            606,
+            2677,
+            738
+          ],
+          "Centroid_xy": [
+            2634,
+            672
+          ],
+          "VisiblePixels": 7075,
+          "StencilValue": 16
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.019": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0843,
+          "SSIM_Score": 0.0843,
+          "Gradient_Energy_Ratio": 1.6732,
+          "Gradient_Density": 0.501,
+          "GMS_Mean": 0.619,
+          "GMSD": 0.295,
+          "Orientation_Cosine": 0.9035,
+          "Rotation_Corr_Gain": 0.0422,
+          "Estimated_Rotation_deg": 20,
+          "Shift_dx_px": -7.0,
+          "Shift_dy_px": -5.0,
+          "Shift_Magnitude_px": 8.6,
+          "Shift_Magnitude_mm": 0.679,
+          "NCC_Zero_Shift": 0.0567,
+          "NCC_Best_Shift": 0.0867,
+          "BBox": [
+            2596,
+            1890,
+            2792,
+            2067
+          ],
+          "Centroid_xy": [
+            2693,
+            1979
+          ],
+          "VisiblePixels": 21285,
+          "StencilValue": 22
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.020": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0414,
+          "SSIM_Score": 0.0414,
+          "Gradient_Energy_Ratio": 1.4816,
+          "Gradient_Density": 0.489,
+          "GMS_Mean": 0.6009,
+          "GMSD": 0.2978,
+          "Orientation_Cosine": 0.9335,
+          "Rotation_Corr_Gain": 0.0036,
+          "Estimated_Rotation_deg": 20,
+          "Shift_dx_px": 4.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 12.65,
+          "Shift_Magnitude_mm": 0.999,
+          "NCC_Zero_Shift": 0.0359,
+          "NCC_Best_Shift": 0.1282,
+          "BBox": [
+            2072,
+            1470,
+            2273,
+            1671
+          ],
+          "Centroid_xy": [
+            2171,
+            1572
+          ],
+          "VisiblePixels": 25871,
+          "StencilValue": 23
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.021": {
+          "Status": "Absent",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0001,
+          "SSIM_Score": 0.0095,
+          "Gradient_Energy_Ratio": 0.0064,
+          "Gradient_Density": 0.003,
+          "GMS_Mean": 0.4323,
+          "GMSD": 0.264,
+          "Orientation_Cosine": 0.9165,
+          "Rotation_Corr_Gain": 0.0191,
+          "Estimated_Rotation_deg": 180,
+          "Shift_dx_px": 12.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 16.97,
+          "Shift_Magnitude_mm": 1.34,
+          "NCC_Zero_Shift": -0.0688,
+          "NCC_Best_Shift": -0.0167,
+          "BBox": [
+            2712,
+            913,
+            2958,
+            1129
+          ],
+          "Centroid_xy": [
+            2835,
+            1021
+          ],
+          "VisiblePixels": 33367,
+          "StencilValue": 24
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.017": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0492,
+          "SSIM_Score": 0.0492,
+          "Gradient_Energy_Ratio": 1.2818,
+          "Gradient_Density": 0.427,
+          "GMS_Mean": 0.6071,
+          "GMSD": 0.2939,
+          "Orientation_Cosine": 0.8676,
+          "Rotation_Corr_Gain": 0.0418,
+          "Estimated_Rotation_deg": 40,
+          "Shift_dx_px": -3.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 12.37,
+          "Shift_Magnitude_mm": 0.977,
+          "NCC_Zero_Shift": -0.0155,
+          "NCC_Best_Shift": 0.0657,
+          "BBox": [
+            1426,
+            955,
+            1636,
+            1187
+          ],
+          "Centroid_xy": [
+            1530,
+            1072
+          ],
+          "VisiblePixels": 32522,
+          "StencilValue": 25
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.018": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0532,
+          "SSIM_Score": 0.0532,
+          "Gradient_Energy_Ratio": 1.5025,
+          "Gradient_Density": 0.456,
+          "GMS_Mean": 0.6209,
+          "GMSD": 0.2937,
+          "Orientation_Cosine": 0.9184,
+          "Rotation_Corr_Gain": 0.0004,
+          "Estimated_Rotation_deg": 180,
+          "Shift_dx_px": 8.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 14.42,
+          "Shift_Magnitude_mm": 1.139,
+          "NCC_Zero_Shift": -0.0611,
+          "NCC_Best_Shift": 0.0226,
+          "BBox": [
+            1542,
+            1933,
+            1716,
+            2108
+          ],
+          "Centroid_xy": [
+            1628,
+            2021
+          ],
+          "VisiblePixels": 20241,
+          "StencilValue": 26
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.003": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0922,
+          "SSIM_Score": 0.0922,
+          "Gradient_Energy_Ratio": 1.2209,
+          "Gradient_Density": 0.669,
+          "GMS_Mean": 0.6386,
+          "GMSD": 0.2791,
+          "Orientation_Cosine": 0.7851,
+          "Rotation_Corr_Gain": 0.1059,
+          "Estimated_Rotation_deg": 100,
+          "Shift_dx_px": -9.0,
+          "Shift_dy_px": 10.0,
+          "Shift_Magnitude_px": 13.45,
+          "Shift_Magnitude_mm": 1.063,
+          "NCC_Zero_Shift": -0.1662,
+          "NCC_Best_Shift": 0.1313,
+          "BBox": [
+            1216,
+            883,
+            1269,
+            1032
+          ],
+          "Centroid_xy": [
+            1239,
+            962
+          ],
+          "VisiblePixels": 3193,
+          "StencilValue": 27
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.028": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0779,
+          "SSIM_Score": 0.0779,
+          "Gradient_Energy_Ratio": 1.3446,
+          "Gradient_Density": 0.638,
+          "GMS_Mean": 0.5657,
+          "GMSD": 0.3249,
+          "Orientation_Cosine": 0.4551,
+          "Rotation_Corr_Gain": 0.412,
+          "Estimated_Rotation_deg": -80,
+          "Shift_dx_px": -12.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 16.97,
+          "Shift_Magnitude_mm": 1.34,
+          "NCC_Zero_Shift": 0.0313,
+          "NCC_Best_Shift": 0.4384,
+          "BBox": [
+            2500,
+            634,
+            2617,
+            717
+          ],
+          "Centroid_xy": [
+            2559,
+            675
+          ],
+          "VisiblePixels": 6028,
+          "StencilValue": 32
         }
+      }
     },
     "BG_00_TestImage2.png": {
-        "timing_ms": {
-            "alignment_ms": 8735.2,
-            "verification_ms": 1940.9,
-            "total_ms": 10804.9
+      "image": "BG_00_TestImage2.png",
+      "verdict": "FAIL",
+      "visible_parts_checked": 14,
+      "defect_count": 2,
+      "status_counts": {
+        "Present": 12,
+        "Absent": 0,
+        "Corrupted": 0,
+        "Misplaced": 2
+      },
+      "mm_per_pixel": 0.07911,
+      "timing_ms": {
+        "alignment_ms": 7318.47,
+        "verification_ms": 1657.23,
+        "total_ms": 8975.7
+      },
+      "alignment": {
+        "coarse_zncc": 0.6596,
+        "coarse_best_scale": 1.0,
+        "coarse_best_angle_deg": 0.0,
+        "ecc_medium_cc": 0.6606,
+        "ecc_fine_cc": 0.4932,
+        "alignment_ms": 7318.47,
+        "homography_cad_to_real": [
+          [
+            0.99678,
+            0.020278,
+            -41.789059
+          ],
+          [
+            -0.016777,
+            1.015575,
+            3.455412
+          ],
+          [
+            -1e-05,
+            7e-06,
+            1.0
+          ]
+        ]
+      },
+      "parts": {
+        "box": {
+          "Status": "Present",
+          "Is_Fastener": false,
+          "Structural_Score": 0.1808,
+          "SSIM_Score": 0.2143,
+          "Gradient_Energy_Ratio": 0.8439,
+          "Gradient_Density": 0.128,
+          "GMS_Mean": 0.7894,
+          "GMSD": 0.2242,
+          "Orientation_Cosine": 0.9202,
+          "Rotation_Corr_Gain": 0.0,
+          "Estimated_Rotation_deg": 0,
+          "Shift_dx_px": 0.0,
+          "Shift_dy_px": 0.0,
+          "Shift_Magnitude_px": 0.0,
+          "Shift_Magnitude_mm": 0.0,
+          "NCC_Zero_Shift": 0.0,
+          "NCC_Best_Shift": 0.0,
+          "BBox": [
+            1225,
+            152,
+            3122,
+            2139
+          ],
+          "Centroid_xy": [
+            2140,
+            1131
+          ],
+          "VisiblePixels": 2808864,
+          "StencilValue": 2
         },
-        "alignment": {
-            "coarse_ncc": 0.6596,
-            "ecc_scores": [
-                0.6605,
-                0.4928
-            ],
-            "mm_per_pixel": 0.07924
+        "large_washer_5": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0957,
+          "SSIM_Score": 0.1181,
+          "Gradient_Energy_Ratio": 0.8102,
+          "Gradient_Density": 0.337,
+          "GMS_Mean": 0.6545,
+          "GMSD": 0.2914,
+          "Orientation_Cosine": 0.9116,
+          "Rotation_Corr_Gain": 0.0,
+          "Estimated_Rotation_deg": 0,
+          "Shift_dx_px": 0.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 12.0,
+          "Shift_Magnitude_mm": 0.949,
+          "NCC_Zero_Shift": -0.0283,
+          "NCC_Best_Shift": 0.1017,
+          "BBox": [
+            1503,
+            1899,
+            1757,
+            2075
+          ],
+          "Centroid_xy": [
+            1630,
+            1969
+          ],
+          "VisiblePixels": 14195,
+          "StencilValue": 6
         },
-        "parts": {
-            "box": {
-                "Status": "Present",
-                "Structural_Score": 0.178,
-                "SSIM_Score": 0.2113,
-                "Gradient_Energy_Ratio": 0.8423,
-                "Gradient_Density": 0.128,
-                "Orientation_Cosine": 0.9205,
-                "Rotation_Corr_Gain": 0.0,
-                "Estimated_Rotation_deg": 0,
-                "Shift_dx_px": 0,
-                "Shift_dy_px": 0,
-                "Shift_Magnitude_px": 0.0,
-                "Shift_Magnitude_mm": 0.0,
-                "NCC_Zero_Shift": 0.0,
-                "NCC_Best_Shift": 0.0,
-                "StencilValue": 2,
-                "BBox": [
-                    1225,
-                    153,
-                    3121,
-                    2138
-                ],
-                "VisiblePixels": 2806648
-            },
-            "large_washer_5": {
-                "Status": "Present",
-                "Structural_Score": 0.0962,
-                "SSIM_Score": 0.121,
-                "Gradient_Energy_Ratio": 0.7948,
-                "Gradient_Density": 0.337,
-                "Orientation_Cosine": 0.9176,
-                "Rotation_Corr_Gain": 0.0,
-                "Estimated_Rotation_deg": 0,
-                "Shift_dx_px": -1,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 12.04,
-                "Shift_Magnitude_mm": 0.954,
-                "NCC_Zero_Shift": -0.027,
-                "NCC_Best_Shift": 0.1001,
-                "StencilValue": 6,
-                "BBox": [
-                    1503,
-                    1898,
-                    1756,
-                    2073
-                ],
-                "VisiblePixels": 14310
-            },
-            "large_washer_4": {
-                "Status": "Present",
-                "Structural_Score": 0.095,
-                "SSIM_Score": 0.095,
-                "Gradient_Energy_Ratio": 1.0002,
-                "Gradient_Density": 0.308,
-                "Orientation_Cosine": 0.9147,
-                "Rotation_Corr_Gain": 0.0018,
-                "Estimated_Rotation_deg": 180,
-                "Shift_dx_px": -3,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 12.37,
-                "Shift_Magnitude_mm": 0.98,
-                "NCC_Zero_Shift": 0.0477,
-                "NCC_Best_Shift": 0.1995,
-                "StencilValue": 7,
-                "BBox": [
-                    1380,
-                    910,
-                    1685,
-                    1186
-                ],
-                "VisiblePixels": 26194
-            },
-            "large_washer_3": {
-                "Status": "Present",
-                "Structural_Score": 0.0977,
-                "SSIM_Score": 0.1064,
-                "Gradient_Energy_Ratio": 0.9181,
-                "Gradient_Density": 0.399,
-                "Orientation_Cosine": 0.8581,
-                "Rotation_Corr_Gain": 0.0,
-                "Estimated_Rotation_deg": 0,
-                "Shift_dx_px": -2,
-                "Shift_dy_px": 7,
-                "Shift_Magnitude_px": 7.28,
-                "Shift_Magnitude_mm": 0.577,
-                "NCC_Zero_Shift": 0.0579,
-                "NCC_Best_Shift": 0.1321,
-                "StencilValue": 8,
-                "BBox": [
-                    2563,
-                    1853,
-                    2815,
-                    2044
-                ],
-                "VisiblePixels": 13157
-            },
-            "large_washer_2": {
-                "Status": "Present",
-                "Structural_Score": 0.0716,
-                "SSIM_Score": 0.0716,
-                "Gradient_Energy_Ratio": 1.1059,
-                "Gradient_Density": 0.391,
-                "Orientation_Cosine": 0.8746,
-                "Rotation_Corr_Gain": 0.0092,
-                "Estimated_Rotation_deg": 180,
-                "Shift_dx_px": 0,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 12.0,
-                "Shift_Magnitude_mm": 0.951,
-                "NCC_Zero_Shift": 0.0249,
-                "NCC_Best_Shift": 0.1892,
-                "StencilValue": 9,
-                "BBox": [
-                    2033,
-                    1429,
-                    2306,
-                    1656
-                ],
-                "VisiblePixels": 17810
-            },
-            "large_washer_1": {
-                "Status": "Misplaced",
-                "Structural_Score": 0.0892,
-                "SSIM_Score": 0.0948,
-                "Gradient_Energy_Ratio": 0.9408,
-                "Gradient_Density": 0.357,
-                "Orientation_Cosine": 0.7344,
-                "Rotation_Corr_Gain": 0.1462,
-                "Estimated_Rotation_deg": -100,
-                "Shift_dx_px": 12,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 16.97,
-                "Shift_Magnitude_mm": 1.345,
-                "NCC_Zero_Shift": 0.0445,
-                "NCC_Best_Shift": 0.0794,
-                "StencilValue": 10,
-                "BBox": [
-                    2670,
-                    859,
-                    2974,
-                    1136
-                ],
-                "VisiblePixels": 25074
-            },
-            "M8_nuts_3": {
-                "Status": "Present",
-                "Structural_Score": 0.0939,
-                "SSIM_Score": 0.0939,
-                "Gradient_Energy_Ratio": 1.4762,
-                "Gradient_Density": 0.373,
-                "Orientation_Cosine": 0.7875,
-                "Rotation_Corr_Gain": 0.0,
-                "Estimated_Rotation_deg": 0,
-                "Shift_dx_px": -12,
-                "Shift_dy_px": 11,
-                "Shift_Magnitude_px": 16.28,
-                "Shift_Magnitude_mm": 1.29,
-                "NCC_Zero_Shift": -0.0987,
-                "NCC_Best_Shift": 0.2236,
-                "StencilValue": 16,
-                "BBox": [
-                    2584,
-                    608,
-                    2674,
-                    738
-                ],
-                "VisiblePixels": 6991
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.019": {
-                "Status": "Present",
-                "Structural_Score": 0.0831,
-                "SSIM_Score": 0.0831,
-                "Gradient_Energy_Ratio": 1.6523,
-                "Gradient_Density": 0.493,
-                "Orientation_Cosine": 0.9042,
-                "Rotation_Corr_Gain": 0.0373,
-                "Estimated_Rotation_deg": 20,
-                "Shift_dx_px": -11,
-                "Shift_dy_px": -1,
-                "Shift_Magnitude_px": 11.05,
-                "Shift_Magnitude_mm": 0.875,
-                "NCC_Zero_Shift": 0.0297,
-                "NCC_Best_Shift": 0.0744,
-                "StencilValue": 22,
-                "BBox": [
-                    2600,
-                    1885,
-                    2794,
-                    2061
-                ],
-                "VisiblePixels": 21194
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.020": {
-                "Status": "Present",
-                "Structural_Score": 0.0423,
-                "SSIM_Score": 0.0423,
-                "Gradient_Energy_Ratio": 1.4625,
-                "Gradient_Density": 0.485,
-                "Orientation_Cosine": 0.9317,
-                "Rotation_Corr_Gain": 0.0081,
-                "Estimated_Rotation_deg": 20,
-                "Shift_dx_px": 2,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 12.17,
-                "Shift_Magnitude_mm": 0.964,
-                "NCC_Zero_Shift": 0.0237,
-                "NCC_Best_Shift": 0.1121,
-                "StencilValue": 23,
-                "BBox": [
-                    2074,
-                    1468,
-                    2274,
-                    1667
-                ],
-                "VisiblePixels": 25873
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.021": {
-                "Status": "Misplaced",
-                "Structural_Score": 0.0908,
-                "SSIM_Score": 0.0908,
-                "Gradient_Energy_Ratio": 1.2528,
-                "Gradient_Density": 0.437,
-                "Orientation_Cosine": 0.8588,
-                "Rotation_Corr_Gain": 0.0921,
-                "Estimated_Rotation_deg": 100,
-                "Shift_dx_px": 12,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 16.97,
-                "Shift_Magnitude_mm": 1.345,
-                "NCC_Zero_Shift": -0.019,
-                "NCC_Best_Shift": 0.0327,
-                "StencilValue": 24,
-                "BBox": [
-                    2711,
-                    912,
-                    2954,
-                    1126
-                ],
-                "VisiblePixels": 32937
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.017": {
-                "Status": "Present",
-                "Structural_Score": 0.0539,
-                "SSIM_Score": 0.0539,
-                "Gradient_Energy_Ratio": 1.2803,
-                "Gradient_Density": 0.427,
-                "Orientation_Cosine": 0.8648,
-                "Rotation_Corr_Gain": 0.0444,
-                "Estimated_Rotation_deg": 40,
-                "Shift_dx_px": -12,
-                "Shift_dy_px": 6,
-                "Shift_Magnitude_px": 13.42,
-                "Shift_Magnitude_mm": 1.063,
-                "NCC_Zero_Shift": -0.021,
-                "NCC_Best_Shift": 0.0598,
-                "StencilValue": 25,
-                "BBox": [
-                    1427,
-                    954,
-                    1636,
-                    1185
-                ],
-                "VisiblePixels": 32568
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.018": {
-                "Status": "Present",
-                "Structural_Score": 0.0511,
-                "SSIM_Score": 0.0511,
-                "Gradient_Energy_Ratio": 1.508,
-                "Gradient_Density": 0.455,
-                "Orientation_Cosine": 0.9206,
-                "Rotation_Corr_Gain": 0.0013,
-                "Estimated_Rotation_deg": 180,
-                "Shift_dx_px": 7,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 13.89,
-                "Shift_Magnitude_mm": 1.101,
-                "NCC_Zero_Shift": -0.0629,
-                "NCC_Best_Shift": 0.0197,
-                "StencilValue": 26,
-                "BBox": [
-                    1542,
-                    1933,
-                    1716,
-                    2108
-                ],
-                "VisiblePixels": 20397
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.003": {
-                "Status": "Present",
-                "Structural_Score": 0.0886,
-                "SSIM_Score": 0.0886,
-                "Gradient_Energy_Ratio": 1.2046,
-                "Gradient_Density": 0.664,
-                "Orientation_Cosine": 0.8064,
-                "Rotation_Corr_Gain": 0.0852,
-                "Estimated_Rotation_deg": 100,
-                "Shift_dx_px": -9,
-                "Shift_dy_px": 11,
-                "Shift_Magnitude_px": 14.21,
-                "Shift_Magnitude_mm": 1.126,
-                "NCC_Zero_Shift": -0.1657,
-                "NCC_Best_Shift": 0.1307,
-                "StencilValue": 27,
-                "BBox": [
-                    1215,
-                    882,
-                    1268,
-                    1030
-                ],
-                "VisiblePixels": 3208
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.028": {
-                "Status": "Present",
-                "Structural_Score": 0.0892,
-                "SSIM_Score": 0.0892,
-                "Gradient_Energy_Ratio": 1.3517,
-                "Gradient_Density": 0.649,
-                "Orientation_Cosine": 0.4492,
-                "Rotation_Corr_Gain": 0.423,
-                "Estimated_Rotation_deg": -80,
-                "Shift_dx_px": -10,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 15.62,
-                "Shift_Magnitude_mm": 1.238,
-                "NCC_Zero_Shift": 0.0584,
-                "NCC_Best_Shift": 0.4781,
-                "StencilValue": 32,
-                "BBox": [
-                    2498,
-                    636,
-                    2614,
-                    717
-                ],
-                "VisiblePixels": 5972
-            }
+        "large_washer_4": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0944,
+          "SSIM_Score": 0.0944,
+          "Gradient_Energy_Ratio": 1.0046,
+          "Gradient_Density": 0.309,
+          "GMS_Mean": 0.6507,
+          "GMSD": 0.2922,
+          "Orientation_Cosine": 0.9113,
+          "Rotation_Corr_Gain": 0.0029,
+          "Estimated_Rotation_deg": 180,
+          "Shift_dx_px": -3.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 12.37,
+          "Shift_Magnitude_mm": 0.979,
+          "NCC_Zero_Shift": 0.0536,
+          "NCC_Best_Shift": 0.2021,
+          "BBox": [
+            1380,
+            910,
+            1686,
+            1188
+          ],
+          "Centroid_xy": [
+            1536,
+            1021
+          ],
+          "VisiblePixels": 26225,
+          "StencilValue": 7
+        },
+        "large_washer_3": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0974,
+          "SSIM_Score": 0.1046,
+          "Gradient_Energy_Ratio": 0.9308,
+          "Gradient_Density": 0.403,
+          "GMS_Mean": 0.6641,
+          "GMSD": 0.2798,
+          "Orientation_Cosine": 0.8602,
+          "Rotation_Corr_Gain": 0.0,
+          "Estimated_Rotation_deg": 0,
+          "Shift_dx_px": -1.0,
+          "Shift_dy_px": 6.0,
+          "Shift_Magnitude_px": 6.08,
+          "Shift_Magnitude_mm": 0.481,
+          "NCC_Zero_Shift": 0.0642,
+          "NCC_Best_Shift": 0.1314,
+          "BBox": [
+            2562,
+            1854,
+            2815,
+            2046
+          ],
+          "Centroid_xy": [
+            2679,
+            1921
+          ],
+          "VisiblePixels": 13181,
+          "StencilValue": 8
+        },
+        "large_washer_2": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.066,
+          "SSIM_Score": 0.066,
+          "Gradient_Energy_Ratio": 1.1248,
+          "Gradient_Density": 0.393,
+          "GMS_Mean": 0.6329,
+          "GMSD": 0.2993,
+          "Orientation_Cosine": 0.8522,
+          "Rotation_Corr_Gain": 0.0248,
+          "Estimated_Rotation_deg": 20,
+          "Shift_dx_px": -2.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 12.17,
+          "Shift_Magnitude_mm": 0.962,
+          "NCC_Zero_Shift": 0.0294,
+          "NCC_Best_Shift": 0.1955,
+          "BBox": [
+            2033,
+            1430,
+            2307,
+            1658
+          ],
+          "Centroid_xy": [
+            2163,
+            1512
+          ],
+          "VisiblePixels": 17775,
+          "StencilValue": 9
+        },
+        "large_washer_1": {
+          "Status": "Misplaced",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0894,
+          "SSIM_Score": 0.0948,
+          "Gradient_Energy_Ratio": 0.9431,
+          "Gradient_Density": 0.357,
+          "GMS_Mean": 0.6617,
+          "GMSD": 0.2769,
+          "Orientation_Cosine": 0.732,
+          "Rotation_Corr_Gain": 0.1434,
+          "Estimated_Rotation_deg": -100,
+          "Shift_dx_px": 12.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 16.97,
+          "Shift_Magnitude_mm": 1.343,
+          "NCC_Zero_Shift": 0.0459,
+          "NCC_Best_Shift": 0.0793,
+          "BBox": [
+            2670,
+            859,
+            2975,
+            1138
+          ],
+          "Centroid_xy": [
+            2807,
+            970
+          ],
+          "VisiblePixels": 25198,
+          "StencilValue": 10
+        },
+        "M8_nuts_3": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0916,
+          "SSIM_Score": 0.0916,
+          "Gradient_Energy_Ratio": 1.4852,
+          "Gradient_Density": 0.372,
+          "GMS_Mean": 0.5847,
+          "GMSD": 0.3187,
+          "Orientation_Cosine": 0.7859,
+          "Rotation_Corr_Gain": 0.0,
+          "Estimated_Rotation_deg": 0,
+          "Shift_dx_px": -12.0,
+          "Shift_dy_px": 11.0,
+          "Shift_Magnitude_px": 16.28,
+          "Shift_Magnitude_mm": 1.288,
+          "NCC_Zero_Shift": -0.0984,
+          "NCC_Best_Shift": 0.2272,
+          "BBox": [
+            2584,
+            608,
+            2675,
+            739
+          ],
+          "Centroid_xy": [
+            2632,
+            673
+          ],
+          "VisiblePixels": 7001,
+          "StencilValue": 16
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.019": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0817,
+          "SSIM_Score": 0.0817,
+          "Gradient_Energy_Ratio": 1.6488,
+          "Gradient_Density": 0.494,
+          "GMS_Mean": 0.6204,
+          "GMSD": 0.2956,
+          "Orientation_Cosine": 0.8997,
+          "Rotation_Corr_Gain": 0.0454,
+          "Estimated_Rotation_deg": 20,
+          "Shift_dx_px": -10.0,
+          "Shift_dy_px": -1.0,
+          "Shift_Magnitude_px": 10.05,
+          "Shift_Magnitude_mm": 0.795,
+          "NCC_Zero_Shift": 0.0311,
+          "NCC_Best_Shift": 0.0765,
+          "BBox": [
+            2599,
+            1886,
+            2794,
+            2063
+          ],
+          "Centroid_xy": [
+            2696,
+            1975
+          ],
+          "VisiblePixels": 21199,
+          "StencilValue": 22
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.020": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0416,
+          "SSIM_Score": 0.0416,
+          "Gradient_Energy_Ratio": 1.4688,
+          "Gradient_Density": 0.486,
+          "GMS_Mean": 0.6031,
+          "GMSD": 0.2972,
+          "Orientation_Cosine": 0.9311,
+          "Rotation_Corr_Gain": 0.0093,
+          "Estimated_Rotation_deg": 20,
+          "Shift_dx_px": 2.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 12.17,
+          "Shift_Magnitude_mm": 0.962,
+          "NCC_Zero_Shift": 0.0275,
+          "NCC_Best_Shift": 0.1218,
+          "BBox": [
+            2074,
+            1468,
+            2275,
+            1669
+          ],
+          "Centroid_xy": [
+            2173,
+            1569
+          ],
+          "VisiblePixels": 25891,
+          "StencilValue": 23
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.021": {
+          "Status": "Misplaced",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0912,
+          "SSIM_Score": 0.0912,
+          "Gradient_Energy_Ratio": 1.2564,
+          "Gradient_Density": 0.438,
+          "GMS_Mean": 0.6272,
+          "GMSD": 0.2897,
+          "Orientation_Cosine": 0.8578,
+          "Rotation_Corr_Gain": 0.0922,
+          "Estimated_Rotation_deg": 100,
+          "Shift_dx_px": 12.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 16.97,
+          "Shift_Magnitude_mm": 1.343,
+          "NCC_Zero_Shift": -0.0176,
+          "NCC_Best_Shift": 0.0335,
+          "BBox": [
+            2711,
+            912,
+            2955,
+            1127
+          ],
+          "Centroid_xy": [
+            2833,
+            1020
+          ],
+          "VisiblePixels": 32957,
+          "StencilValue": 24
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.017": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.055,
+          "SSIM_Score": 0.055,
+          "Gradient_Energy_Ratio": 1.2758,
+          "Gradient_Density": 0.427,
+          "GMS_Mean": 0.6076,
+          "GMSD": 0.2945,
+          "Orientation_Cosine": 0.8645,
+          "Rotation_Corr_Gain": 0.0452,
+          "Estimated_Rotation_deg": 20,
+          "Shift_dx_px": -12.0,
+          "Shift_dy_px": 6.0,
+          "Shift_Magnitude_px": 13.42,
+          "Shift_Magnitude_mm": 1.061,
+          "NCC_Zero_Shift": -0.0176,
+          "NCC_Best_Shift": 0.0653,
+          "BBox": [
+            1427,
+            954,
+            1637,
+            1187
+          ],
+          "Centroid_xy": [
+            1531,
+            1071
+          ],
+          "VisiblePixels": 32623,
+          "StencilValue": 25
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.018": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0551,
+          "SSIM_Score": 0.0551,
+          "Gradient_Energy_Ratio": 1.511,
+          "Gradient_Density": 0.456,
+          "GMS_Mean": 0.624,
+          "GMSD": 0.2932,
+          "Orientation_Cosine": 0.9171,
+          "Rotation_Corr_Gain": 0.0019,
+          "Estimated_Rotation_deg": 180,
+          "Shift_dx_px": 7.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 13.89,
+          "Shift_Magnitude_mm": 1.099,
+          "NCC_Zero_Shift": -0.0587,
+          "NCC_Best_Shift": 0.0216,
+          "BBox": [
+            1542,
+            1933,
+            1717,
+            2109
+          ],
+          "Centroid_xy": [
+            1629,
+            2022
+          ],
+          "VisiblePixels": 20400,
+          "StencilValue": 26
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.003": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0878,
+          "SSIM_Score": 0.0878,
+          "Gradient_Energy_Ratio": 1.2041,
+          "Gradient_Density": 0.665,
+          "GMS_Mean": 0.6392,
+          "GMSD": 0.2805,
+          "Orientation_Cosine": 0.8056,
+          "Rotation_Corr_Gain": 0.0787,
+          "Estimated_Rotation_deg": 100,
+          "Shift_dx_px": -9.0,
+          "Shift_dy_px": 11.0,
+          "Shift_Magnitude_px": 14.21,
+          "Shift_Magnitude_mm": 1.124,
+          "NCC_Zero_Shift": -0.1676,
+          "NCC_Best_Shift": 0.1256,
+          "BBox": [
+            1215,
+            882,
+            1269,
+            1031
+          ],
+          "Centroid_xy": [
+            1239,
+            961
+          ],
+          "VisiblePixels": 3203,
+          "StencilValue": 27
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.028": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0896,
+          "SSIM_Score": 0.0896,
+          "Gradient_Energy_Ratio": 1.3496,
+          "Gradient_Density": 0.646,
+          "GMS_Mean": 0.5773,
+          "GMSD": 0.3226,
+          "Orientation_Cosine": 0.4494,
+          "Rotation_Corr_Gain": 0.4234,
+          "Estimated_Rotation_deg": -80,
+          "Shift_dx_px": -10.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 15.62,
+          "Shift_Magnitude_mm": 1.236,
+          "NCC_Zero_Shift": 0.0643,
+          "NCC_Best_Shift": 0.475,
+          "BBox": [
+            2498,
+            635,
+            2615,
+            718
+          ],
+          "Centroid_xy": [
+            2556,
+            676
+          ],
+          "VisiblePixels": 5983,
+          "StencilValue": 32
         }
+      }
     },
     "BG_00_TestImage3.png": {
-        "timing_ms": {
-            "alignment_ms": 13548.2,
-            "verification_ms": 1514.3,
-            "total_ms": 15200.4
+      "image": "BG_00_TestImage3.png",
+      "verdict": "FAIL",
+      "visible_parts_checked": 14,
+      "defect_count": 1,
+      "status_counts": {
+        "Present": 13,
+        "Absent": 0,
+        "Corrupted": 1,
+        "Misplaced": 0
+      },
+      "mm_per_pixel": 0.07932,
+      "timing_ms": {
+        "alignment_ms": 8334.75,
+        "verification_ms": 1657.23,
+        "total_ms": 9991.98
+      },
+      "alignment": {
+        "coarse_zncc": 0.6598,
+        "coarse_best_scale": 1.0,
+        "coarse_best_angle_deg": 0.0,
+        "ecc_medium_cc": 0.6584,
+        "ecc_fine_cc": 0.4908,
+        "alignment_ms": 8334.75,
+        "homography_cad_to_real": [
+          [
+            0.990573,
+            0.021677,
+            -36.651062
+          ],
+          [
+            -0.017286,
+            1.015321,
+            2.889884
+          ],
+          [
+            -1.1e-05,
+            8e-06,
+            1.0
+          ]
+        ]
+      },
+      "parts": {
+        "box": {
+          "Status": "Present",
+          "Is_Fastener": false,
+          "Structural_Score": 0.1808,
+          "SSIM_Score": 0.2156,
+          "Gradient_Energy_Ratio": 0.8386,
+          "Gradient_Density": 0.128,
+          "GMS_Mean": 0.7901,
+          "GMSD": 0.224,
+          "Orientation_Cosine": 0.9147,
+          "Rotation_Corr_Gain": 0.0,
+          "Estimated_Rotation_deg": 0,
+          "Shift_dx_px": 0.0,
+          "Shift_dy_px": 0.0,
+          "Shift_Magnitude_px": 0.0,
+          "Shift_Magnitude_mm": 0.0,
+          "NCC_Zero_Shift": 0.0,
+          "NCC_Best_Shift": 0.0,
+          "BBox": [
+            1225,
+            151,
+            3121,
+            2139
+          ],
+          "Centroid_xy": [
+            2140,
+            1131
+          ],
+          "VisiblePixels": 2811089,
+          "StencilValue": 2
         },
-        "alignment": {
-            "coarse_ncc": 0.6598,
-            "ecc_scores": [
-                0.6583,
-                0.4913
-            ],
-            "mm_per_pixel": 0.07928
+        "large_washer_5": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0942,
+          "SSIM_Score": 0.1167,
+          "Gradient_Energy_Ratio": 0.8069,
+          "Gradient_Density": 0.338,
+          "GMS_Mean": 0.6553,
+          "GMSD": 0.2894,
+          "Orientation_Cosine": 0.9142,
+          "Rotation_Corr_Gain": 0.0,
+          "Estimated_Rotation_deg": 0,
+          "Shift_dx_px": 1.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 12.04,
+          "Shift_Magnitude_mm": 0.955,
+          "NCC_Zero_Shift": -0.0213,
+          "NCC_Best_Shift": 0.1001,
+          "BBox": [
+            1503,
+            1899,
+            1756,
+            2075
+          ],
+          "Centroid_xy": [
+            1629,
+            1969
+          ],
+          "VisiblePixels": 14106,
+          "StencilValue": 6
         },
-        "parts": {
-            "box": {
-                "Status": "Present",
-                "Structural_Score": 0.1776,
-                "SSIM_Score": 0.2114,
-                "Gradient_Energy_Ratio": 0.8403,
-                "Gradient_Density": 0.128,
-                "Orientation_Cosine": 0.9149,
-                "Rotation_Corr_Gain": 0.0,
-                "Estimated_Rotation_deg": 0,
-                "Shift_dx_px": 0,
-                "Shift_dy_px": 0,
-                "Shift_Magnitude_px": 0.0,
-                "Shift_Magnitude_mm": 0.0,
-                "NCC_Zero_Shift": 0.0,
-                "NCC_Best_Shift": 0.0,
-                "StencilValue": 2,
-                "BBox": [
-                    1225,
-                    150,
-                    3121,
-                    2138
-                ],
-                "VisiblePixels": 2813060
-            },
-            "large_washer_5": {
-                "Status": "Present",
-                "Structural_Score": 0.0943,
-                "SSIM_Score": 0.1143,
-                "Gradient_Energy_Ratio": 0.8249,
-                "Gradient_Density": 0.339,
-                "Orientation_Cosine": 0.896,
-                "Rotation_Corr_Gain": 0.0,
-                "Estimated_Rotation_deg": 0,
-                "Shift_dx_px": 2,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 12.17,
-                "Shift_Magnitude_mm": 0.964,
-                "NCC_Zero_Shift": -0.0198,
-                "NCC_Best_Shift": 0.1,
-                "StencilValue": 6,
-                "BBox": [
-                    1503,
-                    1900,
-                    1755,
-                    2075
-                ],
-                "VisiblePixels": 14151
-            },
-            "large_washer_4": {
-                "Status": "Present",
-                "Structural_Score": 0.0827,
-                "SSIM_Score": 0.0827,
-                "Gradient_Energy_Ratio": 1.1167,
-                "Gradient_Density": 0.326,
-                "Orientation_Cosine": 0.9197,
-                "Rotation_Corr_Gain": 0.0035,
-                "Estimated_Rotation_deg": 180,
-                "Shift_dx_px": -1,
-                "Shift_dy_px": 11,
-                "Shift_Magnitude_px": 11.05,
-                "Shift_Magnitude_mm": 0.876,
-                "NCC_Zero_Shift": 0.0989,
-                "NCC_Best_Shift": 0.2386,
-                "StencilValue": 7,
-                "BBox": [
-                    1380,
-                    910,
-                    1684,
-                    1187
-                ],
-                "VisiblePixels": 26143
-            },
-            "large_washer_3": {
-                "Status": "Present",
-                "Structural_Score": 0.0931,
-                "SSIM_Score": 0.1038,
-                "Gradient_Energy_Ratio": 0.8967,
-                "Gradient_Density": 0.397,
-                "Orientation_Cosine": 0.8334,
-                "Rotation_Corr_Gain": 0.0,
-                "Estimated_Rotation_deg": 0,
-                "Shift_dx_px": 1,
-                "Shift_dy_px": 2,
-                "Shift_Magnitude_px": 2.24,
-                "Shift_Magnitude_mm": 0.177,
-                "NCC_Zero_Shift": 0.1164,
-                "NCC_Best_Shift": 0.131,
-                "StencilValue": 8,
-                "BBox": [
-                    2560,
-                    1858,
-                    2812,
-                    2049
-                ],
-                "VisiblePixels": 13199
-            },
-            "large_washer_2": {
-                "Status": "Present",
-                "Structural_Score": 0.0748,
-                "SSIM_Score": 0.0748,
-                "Gradient_Energy_Ratio": 1.1433,
-                "Gradient_Density": 0.398,
-                "Orientation_Cosine": 0.8542,
-                "Rotation_Corr_Gain": 0.0192,
-                "Estimated_Rotation_deg": -160,
-                "Shift_dx_px": 0,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 12.0,
-                "Shift_Magnitude_mm": 0.951,
-                "NCC_Zero_Shift": 0.0484,
-                "NCC_Best_Shift": 0.2055,
-                "StencilValue": 9,
-                "BBox": [
-                    2031,
-                    1432,
-                    2303,
-                    1659
-                ],
-                "VisiblePixels": 17738
-            },
-            "large_washer_1": {
-                "Status": "Present",
-                "Structural_Score": 0.125,
-                "SSIM_Score": 0.125,
-                "Gradient_Energy_Ratio": 1.1222,
-                "Gradient_Density": 0.385,
-                "Orientation_Cosine": 0.8552,
-                "Rotation_Corr_Gain": 0.0,
-                "Estimated_Rotation_deg": 0,
-                "Shift_dx_px": -12,
-                "Shift_dy_px": 10,
-                "Shift_Magnitude_px": 15.62,
-                "Shift_Magnitude_mm": 1.238,
-                "NCC_Zero_Shift": 0.0833,
-                "NCC_Best_Shift": 0.2325,
-                "StencilValue": 10,
-                "BBox": [
-                    2668,
-                    860,
-                    2973,
-                    1139
-                ],
-                "VisiblePixels": 25377
-            },
-            "M8_nuts_3": {
-                "Status": "Present",
-                "Structural_Score": 0.0869,
-                "SSIM_Score": 0.0869,
-                "Gradient_Energy_Ratio": 1.4817,
-                "Gradient_Density": 0.369,
-                "Orientation_Cosine": 0.7632,
-                "Rotation_Corr_Gain": 0.0,
-                "Estimated_Rotation_deg": 0,
-                "Shift_dx_px": -10,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 15.62,
-                "Shift_Magnitude_mm": 1.238,
-                "NCC_Zero_Shift": -0.0901,
-                "NCC_Best_Shift": 0.2304,
-                "StencilValue": 16,
-                "BBox": [
-                    2582,
-                    608,
-                    2672,
-                    738
-                ],
-                "VisiblePixels": 7044
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.019": {
-                "Status": "Present",
-                "Structural_Score": 0.0834,
-                "SSIM_Score": 0.0834,
-                "Gradient_Energy_Ratio": 1.683,
-                "Gradient_Density": 0.501,
-                "Orientation_Cosine": 0.9052,
-                "Rotation_Corr_Gain": 0.0369,
-                "Estimated_Rotation_deg": 20,
-                "Shift_dx_px": -8,
-                "Shift_dy_px": -6,
-                "Shift_Magnitude_px": 10.0,
-                "Shift_Magnitude_mm": 0.793,
-                "NCC_Zero_Shift": 0.0486,
-                "NCC_Best_Shift": 0.0759,
-                "StencilValue": 22,
-                "BBox": [
-                    2597,
-                    1891,
-                    2791,
-                    2067
-                ],
-                "VisiblePixels": 21313
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.020": {
-                "Status": "Present",
-                "Structural_Score": 0.0425,
-                "SSIM_Score": 0.0425,
-                "Gradient_Energy_Ratio": 1.4736,
-                "Gradient_Density": 0.489,
-                "Orientation_Cosine": 0.9296,
-                "Rotation_Corr_Gain": 0.0113,
-                "Estimated_Rotation_deg": 20,
-                "Shift_dx_px": 4,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 12.65,
-                "Shift_Magnitude_mm": 1.003,
-                "NCC_Zero_Shift": 0.0347,
-                "NCC_Best_Shift": 0.1314,
-                "StencilValue": 23,
-                "BBox": [
-                    2072,
-                    1470,
-                    2272,
-                    1670
-                ],
-                "VisiblePixels": 25880
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.021": {
-                "Status": "Present",
-                "Structural_Score": 0.0998,
-                "SSIM_Score": 0.0998,
-                "Gradient_Energy_Ratio": 1.3338,
-                "Gradient_Density": 0.476,
-                "Orientation_Cosine": 0.8962,
-                "Rotation_Corr_Gain": 0.0172,
-                "Estimated_Rotation_deg": 40,
-                "Shift_dx_px": -9,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 15.0,
-                "Shift_Magnitude_mm": 1.189,
-                "NCC_Zero_Shift": 0.0455,
-                "NCC_Best_Shift": 0.131,
-                "StencilValue": 24,
-                "BBox": [
-                    2709,
-                    913,
-                    2953,
-                    1128
-                ],
-                "VisiblePixels": 33154
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.017": {
-                "Status": "Corrupted",
-                "Structural_Score": 0.0245,
-                "SSIM_Score": 0.0374,
-                "Gradient_Energy_Ratio": 0.6538,
-                "Gradient_Density": 0.241,
-                "Orientation_Cosine": 0.7323,
-                "Rotation_Corr_Gain": 0.0012,
-                "Estimated_Rotation_deg": -160,
-                "Shift_dx_px": 0,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 12.0,
-                "Shift_Magnitude_mm": 0.951,
-                "NCC_Zero_Shift": 0.0448,
-                "NCC_Best_Shift": 0.106,
-                "StencilValue": 25,
-                "BBox": [
-                    1426,
-                    954,
-                    1635,
-                    1186
-                ],
-                "VisiblePixels": 32541
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.018": {
-                "Status": "Present",
-                "Structural_Score": 0.054,
-                "SSIM_Score": 0.054,
-                "Gradient_Energy_Ratio": 1.511,
-                "Gradient_Density": 0.458,
-                "Orientation_Cosine": 0.9201,
-                "Rotation_Corr_Gain": 0.0015,
-                "Estimated_Rotation_deg": 180,
-                "Shift_dx_px": 7,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 13.89,
-                "Shift_Magnitude_mm": 1.101,
-                "NCC_Zero_Shift": -0.0478,
-                "NCC_Best_Shift": 0.0252,
-                "StencilValue": 26,
-                "BBox": [
-                    1542,
-                    1934,
-                    1715,
-                    2109
-                ],
-                "VisiblePixels": 20328
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.003": {
-                "Status": "Present",
-                "Structural_Score": 0.0894,
-                "SSIM_Score": 0.0894,
-                "Gradient_Energy_Ratio": 1.2292,
-                "Gradient_Density": 0.67,
-                "Orientation_Cosine": 0.8073,
-                "Rotation_Corr_Gain": 0.0903,
-                "Estimated_Rotation_deg": 100,
-                "Shift_dx_px": -9,
-                "Shift_dy_px": 11,
-                "Shift_Magnitude_px": 14.21,
-                "Shift_Magnitude_mm": 1.127,
-                "NCC_Zero_Shift": -0.1677,
-                "NCC_Best_Shift": 0.1325,
-                "StencilValue": 27,
-                "BBox": [
-                    1216,
-                    882,
-                    1269,
-                    1030
-                ],
-                "VisiblePixels": 3177
-            },
-            "hex nut style 1 gradeab_iso-7_BRep_1.028": {
-                "Status": "Present",
-                "Structural_Score": 0.0927,
-                "SSIM_Score": 0.0927,
-                "Gradient_Energy_Ratio": 1.3707,
-                "Gradient_Density": 0.653,
-                "Orientation_Cosine": 0.4443,
-                "Rotation_Corr_Gain": 0.4229,
-                "Estimated_Rotation_deg": -80,
-                "Shift_dx_px": -12,
-                "Shift_dy_px": 12,
-                "Shift_Magnitude_px": 16.97,
-                "Shift_Magnitude_mm": 1.345,
-                "NCC_Zero_Shift": 0.0503,
-                "NCC_Best_Shift": 0.4747,
-                "StencilValue": 32,
-                "BBox": [
-                    2496,
-                    635,
-                    2612,
-                    717
-                ],
-                "VisiblePixels": 6012
-            }
+        "large_washer_4": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0841,
+          "SSIM_Score": 0.0841,
+          "Gradient_Energy_Ratio": 1.1093,
+          "Gradient_Density": 0.326,
+          "GMS_Mean": 0.6352,
+          "GMSD": 0.2939,
+          "Orientation_Cosine": 0.921,
+          "Rotation_Corr_Gain": 0.0042,
+          "Estimated_Rotation_deg": 180,
+          "Shift_dx_px": -1.0,
+          "Shift_dy_px": 11.0,
+          "Shift_Magnitude_px": 11.05,
+          "Shift_Magnitude_mm": 0.876,
+          "NCC_Zero_Shift": 0.0961,
+          "NCC_Best_Shift": 0.2403,
+          "BBox": [
+            1380,
+            910,
+            1685,
+            1188
+          ],
+          "Centroid_xy": [
+            1535,
+            1021
+          ],
+          "VisiblePixels": 26152,
+          "StencilValue": 7
+        },
+        "large_washer_3": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0939,
+          "SSIM_Score": 0.1005,
+          "Gradient_Energy_Ratio": 0.9348,
+          "Gradient_Density": 0.4,
+          "GMS_Mean": 0.6616,
+          "GMSD": 0.277,
+          "Orientation_Cosine": 0.849,
+          "Rotation_Corr_Gain": 0.0,
+          "Estimated_Rotation_deg": 0,
+          "Shift_dx_px": 1.0,
+          "Shift_dy_px": 4.0,
+          "Shift_Magnitude_px": 4.12,
+          "Shift_Magnitude_mm": 0.327,
+          "NCC_Zero_Shift": 0.0989,
+          "NCC_Best_Shift": 0.132,
+          "BBox": [
+            2561,
+            1857,
+            2814,
+            2049
+          ],
+          "Centroid_xy": [
+            2677,
+            1924
+          ],
+          "VisiblePixels": 13102,
+          "StencilValue": 8
+        },
+        "large_washer_2": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0712,
+          "SSIM_Score": 0.0712,
+          "Gradient_Energy_Ratio": 1.108,
+          "Gradient_Density": 0.397,
+          "GMS_Mean": 0.6355,
+          "GMSD": 0.2995,
+          "Orientation_Cosine": 0.8681,
+          "Rotation_Corr_Gain": 0.011,
+          "Estimated_Rotation_deg": -160,
+          "Shift_dx_px": -1.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 12.04,
+          "Shift_Magnitude_mm": 0.955,
+          "NCC_Zero_Shift": 0.0404,
+          "NCC_Best_Shift": 0.2028,
+          "BBox": [
+            2031,
+            1431,
+            2305,
+            1659
+          ],
+          "Centroid_xy": [
+            2161,
+            1514
+          ],
+          "VisiblePixels": 17892,
+          "StencilValue": 9
+        },
+        "large_washer_1": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.1241,
+          "SSIM_Score": 0.1241,
+          "Gradient_Energy_Ratio": 1.1295,
+          "Gradient_Density": 0.386,
+          "GMS_Mean": 0.6517,
+          "GMSD": 0.2899,
+          "Orientation_Cosine": 0.8503,
+          "Rotation_Corr_Gain": 0.0019,
+          "Estimated_Rotation_deg": 20,
+          "Shift_dx_px": -12.0,
+          "Shift_dy_px": 11.0,
+          "Shift_Magnitude_px": 16.28,
+          "Shift_Magnitude_mm": 1.291,
+          "NCC_Zero_Shift": 0.0811,
+          "NCC_Best_Shift": 0.2314,
+          "BBox": [
+            2668,
+            860,
+            2974,
+            1139
+          ],
+          "Centroid_xy": [
+            2806,
+            971
+          ],
+          "VisiblePixels": 25268,
+          "StencilValue": 10
+        },
+        "M8_nuts_3": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0864,
+          "SSIM_Score": 0.0864,
+          "Gradient_Energy_Ratio": 1.4916,
+          "Gradient_Density": 0.371,
+          "GMS_Mean": 0.5907,
+          "GMSD": 0.3175,
+          "Orientation_Cosine": 0.7715,
+          "Rotation_Corr_Gain": 0.0,
+          "Estimated_Rotation_deg": 0,
+          "Shift_dx_px": -11.0,
+          "Shift_dy_px": 11.0,
+          "Shift_Magnitude_px": 15.56,
+          "Shift_Magnitude_mm": 1.234,
+          "NCC_Zero_Shift": -0.0827,
+          "NCC_Best_Shift": 0.2272,
+          "BBox": [
+            2582,
+            608,
+            2673,
+            739
+          ],
+          "Centroid_xy": [
+            2631,
+            673
+          ],
+          "VisiblePixels": 6982,
+          "StencilValue": 16
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.019": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0852,
+          "SSIM_Score": 0.0852,
+          "Gradient_Energy_Ratio": 1.6588,
+          "Gradient_Density": 0.501,
+          "GMS_Mean": 0.6185,
+          "GMSD": 0.2952,
+          "Orientation_Cosine": 0.8981,
+          "Rotation_Corr_Gain": 0.0445,
+          "Estimated_Rotation_deg": 20,
+          "Shift_dx_px": -9.0,
+          "Shift_dy_px": -5.0,
+          "Shift_Magnitude_px": 10.3,
+          "Shift_Magnitude_mm": 0.817,
+          "NCC_Zero_Shift": 0.05,
+          "NCC_Best_Shift": 0.078,
+          "BBox": [
+            2598,
+            1889,
+            2793,
+            2066
+          ],
+          "Centroid_xy": [
+            2695,
+            1979
+          ],
+          "VisiblePixels": 21342,
+          "StencilValue": 22
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.020": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0388,
+          "SSIM_Score": 0.0388,
+          "Gradient_Energy_Ratio": 1.4875,
+          "Gradient_Density": 0.488,
+          "GMS_Mean": 0.6024,
+          "GMSD": 0.2982,
+          "Orientation_Cosine": 0.9293,
+          "Rotation_Corr_Gain": 0.0104,
+          "Estimated_Rotation_deg": 20,
+          "Shift_dx_px": 4.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 12.65,
+          "Shift_Magnitude_mm": 1.003,
+          "NCC_Zero_Shift": 0.0361,
+          "NCC_Best_Shift": 0.1228,
+          "BBox": [
+            2073,
+            1470,
+            2273,
+            1670
+          ],
+          "Centroid_xy": [
+            2172,
+            1571
+          ],
+          "VisiblePixels": 25777,
+          "StencilValue": 23
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.021": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.1033,
+          "SSIM_Score": 0.1033,
+          "Gradient_Energy_Ratio": 1.3295,
+          "Gradient_Density": 0.476,
+          "GMS_Mean": 0.6253,
+          "GMSD": 0.2893,
+          "Orientation_Cosine": 0.8971,
+          "Rotation_Corr_Gain": 0.0173,
+          "Estimated_Rotation_deg": 40,
+          "Shift_dx_px": -9.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 15.0,
+          "Shift_Magnitude_mm": 1.19,
+          "NCC_Zero_Shift": 0.0432,
+          "NCC_Best_Shift": 0.1328,
+          "BBox": [
+            2710,
+            913,
+            2954,
+            1129
+          ],
+          "Centroid_xy": [
+            2832,
+            1021
+          ],
+          "VisiblePixels": 33106,
+          "StencilValue": 24
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.017": {
+          "Status": "Corrupted",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0255,
+          "SSIM_Score": 0.0388,
+          "Gradient_Energy_Ratio": 0.6589,
+          "Gradient_Density": 0.242,
+          "GMS_Mean": 0.4966,
+          "GMSD": 0.2873,
+          "Orientation_Cosine": 0.7327,
+          "Rotation_Corr_Gain": 0.0005,
+          "Estimated_Rotation_deg": 180,
+          "Shift_dx_px": 0.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 12.0,
+          "Shift_Magnitude_mm": 0.952,
+          "NCC_Zero_Shift": 0.0443,
+          "NCC_Best_Shift": 0.1053,
+          "BBox": [
+            1427,
+            954,
+            1636,
+            1187
+          ],
+          "Centroid_xy": [
+            1530,
+            1071
+          ],
+          "VisiblePixels": 32559,
+          "StencilValue": 25
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.018": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0543,
+          "SSIM_Score": 0.0543,
+          "Gradient_Energy_Ratio": 1.5013,
+          "Gradient_Density": 0.458,
+          "GMS_Mean": 0.6238,
+          "GMSD": 0.2943,
+          "Orientation_Cosine": 0.9214,
+          "Rotation_Corr_Gain": 0.0003,
+          "Estimated_Rotation_deg": 180,
+          "Shift_dx_px": 7.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 13.89,
+          "Shift_Magnitude_mm": 1.102,
+          "NCC_Zero_Shift": -0.0453,
+          "NCC_Best_Shift": 0.0251,
+          "BBox": [
+            1542,
+            1934,
+            1717,
+            2110
+          ],
+          "Centroid_xy": [
+            1629,
+            2022
+          ],
+          "VisiblePixels": 20387,
+          "StencilValue": 26
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.003": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.091,
+          "SSIM_Score": 0.091,
+          "Gradient_Energy_Ratio": 1.2247,
+          "Gradient_Density": 0.668,
+          "GMS_Mean": 0.6395,
+          "GMSD": 0.2808,
+          "Orientation_Cosine": 0.7981,
+          "Rotation_Corr_Gain": 0.1134,
+          "Estimated_Rotation_deg": 100,
+          "Shift_dx_px": -9.0,
+          "Shift_dy_px": 11.0,
+          "Shift_Magnitude_px": 14.21,
+          "Shift_Magnitude_mm": 1.127,
+          "NCC_Zero_Shift": -0.1671,
+          "NCC_Best_Shift": 0.133,
+          "BBox": [
+            1216,
+            882,
+            1269,
+            1031
+          ],
+          "Centroid_xy": [
+            1239,
+            961
+          ],
+          "VisiblePixels": 3188,
+          "StencilValue": 27
+        },
+        "hex nut style 1 gradeab_iso-7_BRep_1.028": {
+          "Status": "Present",
+          "Is_Fastener": true,
+          "Structural_Score": 0.0904,
+          "SSIM_Score": 0.0904,
+          "Gradient_Energy_Ratio": 1.3785,
+          "Gradient_Density": 0.651,
+          "GMS_Mean": 0.581,
+          "GMSD": 0.3249,
+          "Orientation_Cosine": 0.4416,
+          "Rotation_Corr_Gain": 0.4219,
+          "Estimated_Rotation_deg": -80,
+          "Shift_dx_px": -12.0,
+          "Shift_dy_px": 12.0,
+          "Shift_Magnitude_px": 16.97,
+          "Shift_Magnitude_mm": 1.346,
+          "NCC_Zero_Shift": 0.0679,
+          "NCC_Best_Shift": 0.4713,
+          "BBox": [
+            2497,
+            635,
+            2614,
+            718
+          ],
+          "Centroid_xy": [
+            2555,
+            676
+          ],
+          "VisiblePixels": 5990,
+          "StencilValue": 32
         }
-    },
-    "_batch_meta": {
-        "cache_build_ms": 469.8,
-        "total_batch_s": 52.781
+      }
     }
+  },
+  "total_batch_s": 44.034
 }
