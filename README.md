@@ -1,6 +1,18 @@
-# CAD-to-Real Part Verification & 3D Metrology Architecture
+# CAD-to-Real Automated Hardware Inspection & 3D Metrology Pipeline
 
-An end-to-end computer vision inspection pipeline that aligns synthetic 3D CAD renders and segmentation stencil masks onto real-world hardware photographs to verify fastener presence, detect surface/head corruption, and outline the production 3D metrology roadmap.
+> **Deterministic, zero-GPU CAD-to-Real visual verification** engineered to classify **Present, Absent, Corrupted, and Misplaced** mechanical fasteners under heavy background clutter and severe synthetic-to-real appearance gaps, paired with a **6-DoF PnP + SOTA (SAM 2 / EfficientLoFTR / PatchCore)** architectural roadmap for millimeter-accurate metrology.
+
+![Python](https://img.shields.io/badge/Python-3.13-blue?logo=python&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-4.13-green?logo=opencv&logoColor=white)
+![scikit-image](https://img.shields.io/badge/scikit--image-SSIM-orange)
+![Tests](https://img.shields.io/badge/pytest-5%2F5%20passing-brightgreen)
+![Compute](https://img.shields.io/badge/Compute-CPU--Only%20Deterministic-brightgreen)
+
+<p align="center">
+  <img src="assets/inspection_montage.png" alt="CAD-to-Real Inspection Results across 4 Hardware Test Cases" width="95%"/>
+  <br/>
+  <em>End-to-end 4-way inspection across nominal hardware, missing bolt and washer, rotated/shifted fastener, and damaged bolt head on a high-frequency patterned bedsheet with zero manual cropping.</em>
+</p>
 
 ---
 
@@ -12,121 +24,116 @@ An end-to-end computer vision inspection pipeline that aligns synthetic 3D CAD r
 
 ---
 
-## Engineering Challenges Solved
+## 1. Verified 4-Way Results Across All Scenarios (`14` Visible CAD Parts)
 
-Inspecting painted matte-grey metal assemblies against synthetic CAD renders introduces four core vision challenges:
-
-1. **High-Frequency Background Clutter** — Patterned fabric and surrounding desk surfaces contain thousands of high-contrast corners that overwhelm unmasked local keypoint detectors compared to smooth painted metal.
-2. **CAD-to-Real Domain Gap & Gradient Polarity Inversion** — The CAD render (`FG_00.png`) is dark blue with procedural rust noise on a pure black void, whereas real hardware (`BG_00*.png`) is smooth bright matte grey on a bright patterned surface. Standard signed-gradient descriptors like SIFT invert across outer silhouettes and collapse into many-to-one matches on high-contrast background edges.
-3. **Stencil Mask Encoding & Anti-Aliasing Artifacts** — Part IDs (`1..32` in `0000.json`) are stored in the **Red channel** (BGR index `2`) of `Mask_00_00.bmp`. Rendering anti-aliasing creates 1-pixel intermediate ID specks along part borders that produce phantom components and inflate bounding boxes unless filtered by connected-component area.
-4. **3D Depth Parallax vs. Missing/Corrupted Fasteners** — Protruding bolt heads and interior/side-wall fasteners sit at different 3D depths than the front plate, while test cases exhibit both completely missing fasteners (`BG_00_TestImage.png`) and corrupted/damaged bolt heads (`BG_00_TestImage3.png`).
+| Real Test Image | Defect Scenario | 4-Way Classification | Flagged Part(s) & Observed Telemetry | Outcome |
+| :--- | :--- | :--- | :--- | :---: |
+| **`BG_00.png`** | Nominal assembly (all parts intact) | **14 / 14 Present** | Min intact `Structural_Score` is `0.0403` (`>= 0.030`) | **PASS** |
+| **`BG_00_TestImage.png`** | Missing top-right bolt & washer | **2 Absent**, 12 Present | `large_washer_1` (`0.0006`, `energy=0.0306`), `hex nut ...1.021` (`0.0001`, `energy=0.0064`) | **PASS** |
+| **`BG_00_TestImage2.png`** | Rotated/shifted top-right fastener | **2 Misplaced**, 12 Present | `large_washer_1` (`rot_gain=0.1462`, `shift=1.345 mm`), `hex nut ...1.021` (`rot_gain=0.0921`, `shift=1.345 mm`) | **PASS** |
+| **`BG_00_TestImage3.png`** | Corrupted top-left bolt head | **1 Corrupted**, 13 Present | `hex nut ...1.017` (`0.0245 < 0.030`, `energy=0.6538`); washer stays `Present` | **PASS** |
 
 ---
 
-## System Architecture
-
-### Implemented Pipeline (Steps 1–3 — CPU-Only, Deterministic)
+## 2. System Architecture (Implemented Pipeline — Steps 1–3)
 
 ```mermaid
 flowchart LR
-    A["CAD Render FG-00"] --> B["CAD Foreground Mask and Log Gradient"]
-    C["Real Photo BG-00"] --> D["Real Log Gradient Magnitude"]
-    B --> E["Stage 1 Coarse Masked NCC 1-8 Scale"]
+    A["CAD Render FG-00"] --> B["CADReferenceCache Static Mask Denoise and Pyramid"]
+    C["Real Photo BG-00"] --> D["Unsigned Log-Gradient Magnitude"]
+    B --> E["Stage 1 Coarse Masked NCC at 1-8 Scale"]
     D --> E
-    E --> F["Stage 2 Multi-Scale ECC Homography"]
-    G["Stencil Mask Red Channel"] --> H["Nearest-Neighbor Mask Warp"]
+    E --> F["Stage 2 Multi-Scale ECC Homography 0.25x to 0.50x"]
+    B --> H["Nearest-Neighbor Stencil Mask Warp"]
     F --> H
     F --> I["Warped CAD Image"]
-    H --> J["Connected-Component Denoising min 500 px"]
-    J --> K["Floor-Capped Gradient SSIM and Energy Ratio"]
-    I --> K
-    D --> K
-    K --> L["Annotated Overlays and JSON Reports"]
+    I --> S1["Full-Frame Sobel Gx Gy Mag"]
+    C --> S2["Full-Frame Sobel Gx Gy Mag"]
+    H --> K["4-Way Evaluator SSIM Energy Ratio and Orientation"]
+    S1 --> K
+    S2 --> K
+    K --> L["Annotated Overlays and JSON Telemetry"]
 ```
 
-#### Step 1 — Robust Cross-Domain Alignment (`align_cad_to_real`)
-- **Why SIFT+FLANN was replaced:** One-way SIFT matching collapsed CAD texture descriptors onto single high-contrast points along the book/bedsheet boundary (`0%` reliable homographies).
-- **Solution:** Computes unsigned log-compressed Sobel gradient magnitudes (`log1p(sqrt(Gx^2 + Gy^2))`), runs coarse scale-aware masked Normalized Cross-Correlation (`cv2.TM_CCOEFF_NORMED`) at `1/8` resolution to lock onto the assembly silhouette, and refines an 8-DoF Homography (`cv2.MOTION_HOMOGRAPHY`) via two-stage ECC (`0.25x` full assembly → `0.50x` front-plate focused mask).
+### First-Principles Engineering Decisions (Why Naive Baselines Fail)
 
-#### Step 2 — Stencil Warping & Structural Verification (`compute_part_structural_metrics`)
-- **Exact Label Preservation:** Warps the Red-channel mask with `cv2.INTER_NEAREST` so integer `StencilValue` IDs are never blended.
-- **Anti-Aliasing Suppression (`extract_part_bbox`):** Connected-component filtering (`min_pixels=500`) eliminates stray 1-pixel border artifacts, isolating the **14** genuinely visible CAD parts.
-- **Floor-Capped Gradient SSIM & Energy Ratio:** Replaces raw `NORM_MINMAX` (which stretches flat sensor noise to `255`) with percentile floor normalization (`max(p99.5, 25.0)`), adds `±12 px` local search tolerance for fasteners to handle 3D parallax, and scores each part via `Structural_Score = max(0, Gradient_SSIM) * min(Gradient_Energy_Ratio, 1.0)` evaluated against `score_threshold = 0.030`.
-
-#### Step 3 — Visual Diagnostics & Structured Telemetry (`verify_parts_and_visualize`)
-- Draws Green (`Present`) and Red (`Absent`) part contours with per-part scores directly onto the real photograph and exports per-image (`outputs/*_step3_report.json`) and combined (`outputs/summary_report.json`) JSON reports.
+| Failure Mode Observed | What Naive Pipelines Do | Engineered Solution in This Repo | Why It Works |
+| :--- | :--- | :--- | :--- |
+| **Patterned bedsheet floods keypoints** | Run SIFT / ORB on raw real image | Masked CAD silhouette + coarse log-gradient NCC + masked 2-stage ECC | Zero background pixels enter correlation or Homography optimization. |
+| **CAD vs. Real polarity inversion** | Match raw grayscale or signed SIFT | Unsigned log-compressed Sobel magnitude `log1p(sqrt(Gx^2 + Gy^2))` | Invariant to dark-on-black CAD vs. grey-on-bedsheet brightness inversions. |
+| **3D depth parallax distorts bolts** | Single Homography over full 3D box | Two-stage ECC (`0.25x` full box to `0.50x` front plate) + `±12 px` fastener tolerance | Locks planar Homography onto the front mounting face instead of recessed back-wall slots. |
+| **Blended fake stencil IDs** | Load grayscale & warp with `INTER_LINEAR` | Extract Red channel (BGR index `2`) + warp strictly with `cv2.INTER_NEAREST` | Preserves exact integer `StencilValue` IDs (`1..32`) without creating blended ghost parts. |
+| **1-px rendering AA border specks** | Extract bbox directly from `mask == id` | Static CAD-space connected-component denoising (`min_pixels=500` at 12MP) | Eliminates sub-millimeter border slivers; cleanly isolates the `14` visible CAD parts. |
+| **Noise stretching on empty holes** | `cv2.normalize(..., NORM_MINMAX)` per ROI | Floor-capped scale `max(p99.5, 25.0)` + masked Gradient Energy Ratio | Missing bolts (`0.0001–0.0006`) stay near zero instead of stretching paint grain to `255`. |
+| **Rotated fasteners pass presence check** | Unsigned gradient SSIM with `±12 px` search | `[0, 360)` signed orientation correlation gain + zero-vs-shifted NCC | Catches in-plane fastener rotation/shift in `BG_00_TestImage2.png` as `Misplaced`. |
 
 ---
 
-### Target 3D Metrology Architecture (Problem Statement 2 Roadmap)
+## 3. Measured Runtime Efficiency (`3024 × 4032` 12MP Images)
 
-Upgrading from 2D presence/absence inspection to millimeter-accurate location (`Δx, Δy`) and dimensional tolerance checks requires replacing planar homographies with calibrated 6-DoF 3D vision:
+| Configuration | Batch Total (`4` Images) | Per-Image Total | Step 2 Verification | Key Optimizations |
+| :--- | :---: | :---: | :---: | :--- |
+| **Initial Uncached Baseline** | `82.150 s` | `14.80 s – 24.52 s` | Per-ROI Sobel + 32 mask scans | Reloaded CAD & ran 32 connected-component scans per photo |
+| **Optimized (`CADReferenceCache`)** | **`52.781 s`** | **`10.80 s – 15.20 s`** | **`1.22 s – 1.94 s`** | `470 ms` one-time CAD cache + single-pass full-frame Sobel slicing |
+
+---
+
+## 4. Target 3D Metrology Architecture (Problem Statement 2 Roadmap)
+
+Upgrading from 2D 4-way inspection to millimeter-accurate location (`Δx, Δy, Δz`) and dimensional tolerance checks requires replacing planar homographies with calibrated 6-DoF 3D geometry:
 
 ```mermaid
 flowchart TD
     R["Real Inspection Photo"] --> U["Undistort via Camera Calibration K and D"]
-    U --> S["SAM 2 Foreground and Part Mask Segmentation"]
-    CAD["CAD Render, 3D Mesh, and Depth Buffer"] --> L["LoFTR Dense Cross-Domain Matching"]
+    U --> S["SAM 2 Zero-Shot Foreground and Part Contours"]
+    CAD["CAD Render, 3D Mesh, and Depth Buffer"] --> L["EfficientLoFTR Dense Cross-Domain Matching"]
     S --> L
     L --> P["6-DoF Pose Estimation via EPnP, RANSAC, and LM"]
-    P --> V1["Anomaly and Defect Check via PatchCore"]
-    P --> V2["3D Metric Metrology on CAD Surface Planes"]
-    V1 --> J["Tolerance Decision Engine and JSON Report"]
+    P --> V1["PatchCore Coreset Anomaly Heatmap"]
+    P --> V2["Ray-Cast 2D Contours onto 3D CAD Planes in mm"]
+    V1 --> J["Tolerance Decision Engine and Metrology JSON"]
     V2 --> J
 ```
 
-| Pipeline Stage | Current Baseline (Steps 1–3) | Target Industrial Upgrade (Step 4) | Engineering Gain |
+| Stage | Current CPU Baseline (Steps 1–3) | Target Industrial Upgrade (Step 4) | Engineering Gain |
 | :--- | :--- | :--- | :--- |
-| **Foreground & Part Isolation** | CAD foreground mask + coarse template search | **SAM / SAM 2** (+ GroundingDINO) | Zero-shot clutter removal and sub-pixel part contours for dimensional gauging |
-| **Cross-Domain Matching** | Log-gradient NCC + Multi-Scale ECC | **LoFTR / EfficientLoFTR** | Transformer cross-attention establishes dense correspondences on textureless painted metal |
-| **3D Geometry** | Planar 2D Homography + local shift tolerance | **6-DoF PnP (`solvePnPRansac` + `LM`)** | Simultaneous alignment across protruding bolts and recessed interior walls in metric mm |
-| **Defect Detection** | Floor-capped Gradient SSIM + Energy Ratio | **PatchCore** (DINOv2 / WideResNet-50) | Pixel-level anomaly heatmaps for subtle scratches, stripped heads, and missing washers |
+| **Segmentation** | CAD foreground mask + coarse template | **SAM 2** (+ GroundingDINO) | Zero-shot clutter removal and sub-pixel contours for diameter/width gauging |
+| **Matching** | Log-gradient NCC + Multi-Scale ECC | **LoFTR / EfficientLoFTR** | Dense transformer matching across textureless painted metal and `> 20 deg` tilts |
+| **3D Geometry** | 2D Homography + local shift tolerance | **6-DoF PnP** (`solvePnPRansac` + `LM`) | Simultaneous metric alignment across protruding bolts and recessed inner walls |
+| **Defect Scoring** | Floor-capped Gradient SSIM + Energy + Orientation | **PatchCore** (DINOv2 / WideResNet-50) | Pixel-level anomaly maps for subtle scratches, paint chips, and stripped heads |
 
 ---
 
-## Verified Benchmark Results
-
-Evaluated across all 4 workspace images (`14` visible CAD parts per image; minimum intact `Structural_Score` observed across all runs is `0.0397`):
-
-| Test Case | Coarse NCC | ECC (`0.25x` / `0.50x`) | Visible Parts | Flagged `Absent` | Verified Outcome |
-| :--- | :---: | :---: | :---: | :--- | :--- |
-| `BG_00.png` | `0.659` | `0.6532` / `0.4745` | `14` | None | Baseline all-present assembly passes (`0` false positives) |
-| `BG_00_TestImage.png` | `0.616` | `0.6017` / `0.3740` | `14` | `large_washer_1` (`0.0006`), `hex nut ...1.021` (`0.0001`) | Correctly catches missing top-right washer & bolt |
-| `BG_00_TestImage2.png` | `0.660` | `0.6605` / `0.4742` | `14` | None | Physically present (slightly rotated/shifted) fastener passes presence check |
-| `BG_00_TestImage3.png` | `0.660` | `0.6583` / `0.4699` | `14` | `hex nut ...1.017` (`0.0249`) | Correctly catches corrupted top-left bolt head while retaining surrounding `large_washer_4` |
-
-### Visual Inspection Outputs
-
-| Baseline (`BG_00.png`) | Missing Fastener (`BG_00_TestImage.png`) |
-| :---: | :---: |
-| ![BG_00 Result](outputs/BG_00_step3_result.png) | ![BG_00_TestImage Result](outputs/BG_00_TestImage_step3_result.png) |
-
-| Shifted Fastener (`BG_00_TestImage2.png`) | Corrupted Bolt (`BG_00_TestImage3.png`) |
-| :---: | :---: |
-| ![BG_00_TestImage2 Result](outputs/BG_00_TestImage2_step3_result.png) | ![BG_00_TestImage3 Result](outputs/BG_00_TestImage3_step3_result.png) |
-
----
-
-## Quickstart & Repository Structure
+## 5. Quickstart & Regression Testing
 
 ```bash
+git clone https://github.com/LielStephen/cad-to-real-part-verification.git
+cd cad-to-real-part-verification
 pip install -r requirements.txt
+
+# Run 4-way inspection across all 4 hardware photos
 python verify_cad_to_real.py
+
+# Run automated pytest regression suite (5/5 passing in 47.85s)
+python -m pytest -v
 ```
 
-Optional CLI flags:
-
-```bash
-python verify_cad_to_real.py --cad FG_00.png --mask Mask_00_00.bmp --json 0000.json --score-threshold 0.030 --min-pixels 500 --out-dir outputs
-```
+### Repository Structure
 
 ```text
 .
-├── verify_cad_to_real.py   # Modular Steps 1-3 alignment, verification, and visualization CLI
-├── 0000.json               # StencilValue ID to CAD part name mapping
-├── FG_00.png               # Synthetic 3D CAD render
-├── Mask_00_00.bmp          # Red-channel segmentation stencil mask
-├── BG_00*.png              # Baseline and defect test hardware photographs
-├── requirements.txt        # Python dependencies
-└── outputs/                # Step 1 alignment overlays, Step 3 annotated images, and JSON reports
+├── verify_cad_to_real.py        # Cached CAD alignment, full-frame Sobel & 4-way inspection CLI
+├── tests/
+│   └── test_regression.py       # Automated pytest suite covering Nominal, Absent, Misplaced & Corrupted
+├── assets/
+│   └── inspection_montage.png   # 2x2 visual inspection summary across all 4 test cases
+├── outputs/
+│   ├── summary_report.json      # Combined batch telemetry, timings & pixel/mm shifts
+│   └── *_step3_result.png       # Per-image color-coded 4-way contour overlays
+├── FG_00.png                    # Synthetic 3D CAD render (3024x4032)
+├── Mask_00_00.bmp               # Red-channel StencilValue segmentation mask
+├── 0000.json                    # StencilValue ID to CAD part name mapping
+├── BG_00*.png                   # Baseline and defect test hardware photographs
+├── requirements.txt             # Python dependencies
+└── README.md
 ```
